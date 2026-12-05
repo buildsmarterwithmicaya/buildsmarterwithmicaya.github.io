@@ -16,11 +16,18 @@ body{font-family:Montserrat,sans-serif;background:var(--navy);color:#F6EEE7;line
 .top .mark span{display:block;color:var(--rg2);font-weight:600;letter-spacing:3px;font-size:11px}
 .hero{position:relative;border-radius:18px;overflow:hidden;margin-top:12px;aspect-ratio:9/14.5;background:#000}
 .hero video{width:100%;height:100%;object-fit:cover;display:block}
-.hero .over{position:absolute;left:12px;right:12px;bottom:12px;padding:20px 18px;background:rgba(11,26,51,.55);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);border:1px solid rgba(226,184,166,.75);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero .over{position:absolute;left:12px;right:12px;bottom:12px;padding:14px 16px 12px;background:rgba(11,26,51,.55);-webkit-backdrop-filter:blur(14px) saturate(120%);backdrop-filter:blur(14px) saturate(120%);border:1px solid rgba(226,184,166,.75);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .serif{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500}
 h1{font-weight:900;font-size:30px;line-height:1.06;color:#fff}
 h1 em{font-style:normal;color:var(--rg)}
 .hero p{color:#D9D2CC;font-size:14px;margin-top:8px}
+.hero-intro{color:#D9D2CC;font-size:14.5px;margin-top:16px;line-height:1.6}
+.hero h1{font-size:26px}
+.hero .sig{font-size:16px;margin-top:2px}
+.hero .kicker{font-size:10px}
+.hero img.anim{width:100%;height:100%;object-fit:cover;display:block}
+video::-webkit-media-controls-start-playback-button{display:none!important;-webkit-appearance:none}
+video::-webkit-media-controls{display:none!important}
 .sig{color:var(--rg2);font-size:17px;margin-top:6px}
 .btn{display:block;text-align:center;background:var(--rg);color:#fff;text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.5px;padding:15px 18px;border-radius:40px;margin-top:14px;border:0;cursor:pointer;width:100%;font-family:Montserrat}
 .btn.ghost{background:transparent;border:1.5px solid var(--rg2);color:var(--rg2)}
@@ -90,10 +97,10 @@ footer a{color:var(--rg2)}
     <div class="over">
       <div class="kicker">AI content for women who build</div>
       <h1 style="margin-top:6px">Elevate your brand <em>with AI.</em></h1>
-      <p>Your own face. Your own content. No camera needed. Create realistic photos and videos of yourself with AI, without filming, without being camera-ready, and without a team.</p>
       <div class="serif sig">Micaya + my AI twin</div>
     </div>
   </div>
+  <p class="hero-intro">Your own face. Your own content. No camera needed. Create realistic photos and videos of yourself with AI, without filming, without being camera-ready, and without a team.</p>
   <a class="salebar sale-only" href="#shop" hidden style="text-decoration:none">EARLY BLACK FRIDAY SALE · SHOP THE KITS ↓<span>Ends Monday, Nov 30 at 11:59 PM ET</span></a>
   <a class="btn" href="#free-prompt">Get my free photoshoot kit →</a>
 
@@ -422,7 +429,12 @@ box.insertAdjacentHTML('beforeend', free ? '<p class="muted" style="text-align:c
   var vids=[].slice.call(document.querySelectorAll('video[autoplay]'));
   function kick(){vids.forEach(function(v){v.muted=true;v.setAttribute('muted','');var p=v.play();if(p&&p.catch)p.catch(function(){});});}
   kick();
-  ['touchstart','scroll','click'].forEach(function(e){window.addEventListener(e,function h(){kick();window.removeEventListener(e,h);},{passive:true});});
+  var hv=document.querySelector('.hero video');
+  if(hv){setTimeout(function(){
+    if(hv.paused){var im=new Image();im.className='anim';im.alt=hv.getAttribute('aria-label')||'';im.src='media/hero_desk.webp';
+      im.onload=function(){if(hv.paused&&hv.parentNode){hv.parentNode.replaceChild(im,hv);}};}
+  },1200);}
+  ['touchstart','touchend','pointerdown','scroll','click'].forEach(function(e){window.addEventListener(e,function h(){kick();window.removeEventListener(e,h);},{passive:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
 })();
 </script>
