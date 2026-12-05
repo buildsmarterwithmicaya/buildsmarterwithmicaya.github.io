@@ -415,5 +415,16 @@ var free=(s.getAttribute('data-beehiiv-form')||'').indexOf('06efd89d')===0;
 box.insertAdjacentHTML('beforeend', free ? '<p class="muted" style="text-align:center;margin-bottom:4px">You\'re already on the list. Welcome back!</p><a class="btn" href="free-prompt.html">Get my free kit →</a>' : '<p class="muted" style="text-align:center">You\'re already on the list. I\'ll email you the moment doors open.</p>');},true);
 </script>
 <script src="assets/sale.js"></script>
+<script>
+// Keep every looping card video playing on phones: retry play(), and start on the first touch or scroll
+// if the browser blocked autoplay (iPhone Low Power Mode does this).
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video[autoplay]'));
+  function kick(){vids.forEach(function(v){v.muted=true;v.setAttribute('muted','');var p=v.play();if(p&&p.catch)p.catch(function(){});});}
+  kick();
+  ['touchstart','scroll','click'].forEach(function(e){window.addEventListener(e,function h(){kick();window.removeEventListener(e,h);},{passive:true});});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
+})();
+</script>
 </body>
 </html>
