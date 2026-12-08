@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Twin Shot Studio · Mock-up · Build Smarter with Micaya</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1A33;--navy2:#13284A;--rg:#C9907A;--rg2:#E2B8A6;--cream:#F6F1EA;--ink:#141E34;--mute:#5A6276;--line:#DED3C8;--surface:#FFFDF9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,Montserrat,sans-serif;font-weight:300;background:var(--navy);color:#F2EAE2;line-height:1.55;font-size:15px}
+.mock-banner{background:#3d2a4a;color:#f0d4ff;text-align:center;font-size:12px;padding:8px 14px;font-family:Montserrat;font-weight:600;letter-spacing:.06em}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 10px}
+.mark{font-family:'Cormorant Garamond',serif;font-size:21px;line-height:1.1;color:#F6F1EA}
+.mark em{font-style:italic;color:var(--rg2)}
+.mark span{display:block;font-family:Poppins;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9FA9BD;font-weight:500;margin-top:2px}
+.studio-badge{font-family:Montserrat;font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--navy);background:var(--rg2);padding:5px 10px;border-radius:2px}
+.hero{padding:8px 0 22px;border-bottom:1px solid rgba(226,184,166,.25);margin-bottom:18px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:36px;line-height:1.05;color:#F6F1EA;margin:14px 0 10px}
+.hero h1 em{font-style:italic;color:var(--rg2)}
+.lead{color:#C9C1BA;font-size:14px}
+.tabs{display:flex;gap:0;margin:20px 0 0;border:1px solid rgba(226,184,166,.35);border-radius:4px;overflow:hidden}
+.tab{flex:1;font-family:Montserrat;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:12px 6px;background:var(--navy2);color:#9FA9BD;border:0;cursor:pointer;position:relative}
+.tab.active{background:var(--cream);color:var(--ink)}
+.tab.locked{color:#7a8499}
+.tab.locked::after{content:'🔒';font-size:9px;margin-left:4px;vertical-align:middle}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--cream);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:20px 18px;margin-top:16px}
+.card h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px;margin-bottom:6px}
+.card .sub{font-size:13px;color:var(--mute);margin-bottom:16px}
+.step{display:flex;align-items:center;gap:10px;margin:18px 0 8px;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:20px;padding-top:14px;border-top:1px solid var(--line)}
+.step:first-of-type{margin-top:0;padding-top:0;border-top:0}
+.lt{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--rg2);font-size:14px;font-weight:600;flex:none}
+label{display:block;font-family:Montserrat;font-size:10px;font-weight:700;letter-spacing:1.6px;color:var(--rg);margin:10px 0 5px;text-transform:uppercase}
+select,input,textarea{width:100%;font:inherit;font-size:14px;padding:11px 12px;border-radius:2px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+textarea{min-height:72px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{font-size:12px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:#fff;cursor:pointer}
+.chip.on{border-color:var(--rg);color:var(--ink);background:#fdf6f2}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.btn{display:block;width:100%;text-align:center;background:var(--rg);color:#fff;font-family:Montserrat;font-weight:700;font-size:12px;letter-spacing:1.8px;text-transform:uppercase;padding:15px;border-radius:2px;border:0;cursor:pointer;margin-top:16px}
+.btn.ghost{background:transparent;border:1px solid var(--rg);color:var(--rg)}
+.btn.dark{background:var(--navy);color:#F6F1EA}
+.out{background:var(--navy);color:#F6EEE7;padding:14px;margin-top:14px;font-size:12.5px;white-space:pre-wrap;line-height:1.55;border-radius:2px;display:none}
+.lock-card{background:linear-gradient(145deg,#0f2140,#152a50);border:1px dashed rgba(226,184,166,.5);padding:22px 18px;margin-top:16px;text-align:center;border-radius:4px}
+.lock-card h3{font-family:'Cormorant Garamond',serif;font-size:24px;color:#F6F1EA;margin-bottom:8px}
+.lock-card p{font-size:13px;color:#C9C1BA;margin-bottom:14px}
+.price-tag{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--rg2)}
+.tier-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.tier{font-size:11px;padding:12px;border:1px solid rgba(226,184,166,.3);border-radius:4px;background:rgba(255,255,255,.04)}
+.tier b{display:block;font-family:Montserrat;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--rg2);margin-bottom:6px}
+.tier ul{margin:0;padding-left:16px;color:#C9C1BA}
+.tier ul li{margin-bottom:4px}
+.phone-preview{margin-top:16px;border:3px solid #2a3865;border-radius:24px;padding:8px;background:#000;max-width:220px}
+.phone-preview .screen{aspect-ratio:9/16;border-radius:16px;background:linear-gradient(180deg,#1a2848,#0b1530);display:flex;align-items:flex-end;padding:12px}
+.phone-preview .cap{font-size:10px;color:#fff;line-height:1.35}
+.progress{font-family:Montserrat;font-size:10px;color:#9FA9BD;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.bar{height:3px;background:#2a3865;border-radius:2px;margin-bottom:16px;overflow:hidden}
+.bar i{display:block;height:100%;width:66%;background:var(--rg2)}
+footer{text-align:center;font-size:12px;color:#7F8AA3;padding:32px 0 20px;line-height:1.7}
+.note{font-size:11px;color:#E8B4FF;background:rgba(80,40,100,.35);padding:10px 12px;border-radius:4px;margin-top:20px}
+@media(max-width:420px){.row2,.tier-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="mock-banner">MOCK-UP ONLY · Not live on your site yet · For review with Cursor</div>
+<div class="wrap">
+  <header class="top">
+    <div class="mark">Build Smarter <em>with Micaya</em><span>Twin Shot Studio</span></div>
+    <span class="studio-badge">Free tool</span>
+  </header>
+
+  <section class="hero">
+    <p class="progress">Step 2 of 3 · Motion prompt</p>
+    <div class="bar"><i></i></div>
+    <h1>One place to build your <em>twin shot</em></h1>
+    <p class="lead">Plan the still, write the motion prompt, then copy everything into Higgsfield, Nano Banana, or your favorite image tool. No random prompts from the internet.</p>
+    <div class="tier-row">
+      <div class="tier"><b>Free (this page)</b><ul><li>Image prompt builder</li><li>3 quick looks</li><li>Copy to clipboard</li></ul></div>
+      <div class="tier"><b>Studio members · $29 once</b><ul><li>Full SMARTER fields</li><li>Motion + captions</li><li>Save favorites</li></ul></div>
+    </div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="shot">① Shot</button>
+    <button type="button" class="tab" data-tab="motion">② Motion</button>
+    <button type="button" class="tab locked" data-tab="post">③ Post copy</button>
+  </div>
+
+  <div id="panel-shot" class="panel active">
+    <article class="card">
+      <h2>Plan your shot</h2>
+      <p class="sub">Who you are in the frame, where you are, and what the image is for.</p>
+
+      <div class="step"><span class="lt">S</span>Subject</div>
+      <label>Quick look</label>
+      <div class="chips" id="looks">
+        <span class="chip on" data-outfit="a blush blazer over a white tee">Blush blazer · studio</span>
+        <span class="chip" data-outfit="a cream knit sweater and gold jewelry">Soft life · home</span>
+        <span class="chip" data-outfit="a navy suit with rose-gold accents">CEO · penthouse</span>
+      </div>
+      <label>Character lock line</label>
+      <input type="text" value="The same woman from my reference photos" id="lock">
+
+      <div class="step"><span class="lt">M</span>Motion &amp; scene</div>
+      <label>What is she doing?</label>
+      <select id="action">
+        <option>Sitting at a desk, writing in a notebook, soft smile</option>
+        <option>Walking slowly toward camera, confident pace</option>
+        <option>Holding a coffee mug, looking out the window</option>
+      </select>
+      <label>Where?</label>
+      <input type="text" value="A bright navy-toned home office with rose-gold accents" id="place">
+      <label>This image will become…</label>
+      <select id="purpose">
+        <option value="lip">Talking video (lip sync later)</option>
+        <option value="broll">B-roll clip (background must stay sharp)</option>
+        <option value="still">Feed photo only</option>
+      </select>
+
+      <div class="step"><span class="lt">T</span>Technical</div>
+      <div class="row2">
+        <div>
+        <label>Framing</label>
+        <select id="frame"><option>Talking head · 50mm</option><option>Waist up · 35mm</option><option>Full body</option></select>
+        </div>
+        <div>
+        <label>Format</label>
+        <select id="format"><option>9:16 Reel</option><option>4:5 Feed</option><option>3:4 Grid</option></select>
+        </div>
+      </div>
+
+      <button type="button" class="btn dark" id="nextMotion">Next: motion prompt →</button>
+    </article>
+  </div>
+
+  <div id="panel-motion" class="panel">
+    <article class="card">
+      <h2>Motion prompt</h2>
+      <p class="sub">What should move after you have the still? This is what most beginners skip.</p>
+
+      <label>Motion style</label>
+      <select id="motionStyle">
+        <option>Slow cinematic push-in toward her face, subtle blink, natural breathing</option>
+        <option>Gentle handheld drift, hair moves slightly, ambient light flicker</option>
+        <option>She looks up from notebook to camera and smiles once</option>
+      </select>
+      <label>Camera</label>
+      <select id="cam">
+        <option>Locked tripod, no shake</option>
+        <option>Very slow dolly in</option>
+        <option>Subtle handheld documentary feel</option>
+      </select>
+      <label>Duration</label>
+      <select id="dur"><option>5 seconds</option><option selected>8–10 seconds</option><option>15 seconds</option></select>
+
+      <div class="hint">Studio members get multi-shot B-roll timelines and Seedance-ready shot lists from the same answers.</div>
+
+      <button type="button" class="btn" id="build">Build my prompts</button>
+      <button type="button" class="btn ghost" id="copy" style="display:none">Copy image + motion prompts</button>
+      <pre class="out" id="out"></pre>
+    </article>
+
+    <div class="lock-card">
+      <h3>Want hooks &amp; a caption too?</h3>
+      <p>Step ③ generates three hooks + a short caption from this shot. Included with lifetime access to the AI Content Studio.</p>
+      <p class="price-tag">$29 founding · one time</p>
+      <button type="button" class="btn" style="max-width:280px;margin:14px auto 0" id="showLocked">Preview locked tab</button>
+    </div>
+  </div>
+
+  <div id="panel-post" class="panel">
+    <article class="card" style="opacity:.92">
+      <h2>Post copy</h2>
+      <p class="sub">Member-only · unlock with Studio access code after you join.</p>
+      <label>Hook options</label>
+      <textarea readonly rows="4">1. I haven't filmed in months. This reel still looks like me.
+2. Same face. Same brand. Zero camera day.
+3. If you're building in public, your twin can show up when you can't.</textarea>
+      <label>Caption draft</label>
+      <textarea readonly rows="5">Built this look in one sitting with the Twin Shot Studio inside Build Smarter. Comment SHOT if you want the free starter version on the bio link.</textarea>
+      <div class="phone-preview">
+        <div class="screen"><p class="cap">Preview: reel cover + hook text overlay</p></div>
+      </div>
+      <a class="btn dark" href="https://www.skool.com/build-smarter-with-micaya-3773/about" target="_blank" rel="noopener">Join AI Content Studio</a>
+    </article>
+  </div>
+
+  <p class="note"><strong>What you're looking at:</strong> a single free page on your GitHub site (bio link). Steps ①–② are public. Step ③ and saved presets become the reason to pay $29 once—without putting full SMARTER on Instagram.</p>
+
+  <footer>Mock-up for Micaya · Build Smarter with Micaya · Not connected to email or Payhip yet</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    if(btn.classList.contains('locked')&&!btn.dataset.unlocked){$('panel-post').classList.add('active');showTab('post');return;}
+    showTab(btn.dataset.tab);
+  });
+});
+function showTab(name){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+}
+$('showLocked').onclick=()=>{
+  document.querySelector('[data-tab=post]').classList.remove('locked');
+  document.querySelector('[data-tab=post]').dataset.unlocked='1';
+  showTab('post');
+};
+$('nextMotion').onclick=()=>showTab('motion');
+document.querySelectorAll('#looks .chip').forEach(c=>{
+  c.onclick=()=>{document.querySelectorAll('#looks .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');};
+});
+$('build').onclick=()=>{
+  const outfit=document.querySelector('#looks .chip.on').dataset.outfit;
+  const img=`IMAGE PROMPT
+SUBJECT: ${$('lock').value}, wearing ${outfit}.
+MOTION: ${$('action').value}.
+ATMOSPHERE: ${$('place').value}, warm window light, confident polished mood.
+TECHNICAL: ${$('frame').value}, ${$('format').value}, focus on her eyes.
+EXCLUSIONS: She is the only person in the frame. Natural skin texture. No text or logos.`;
+  const motion=`MOTION / VIDEO PROMPT
+${$('motionStyle').value}
+Camera: ${$('cam').value}. Length: ${$('dur').value}.
+Use the approved still as first frame; keep outfit and face consistent.`;
+  $('out').textContent=img+'\n\n—\n\n'+motion;
+  $('out').style.display='block';
+  $('copy').style.display='block';
+};
+$('copy').onclick=async()=>{
+  await navigator.clipboard.writeText($('out').textContent);
+  $('copy').textContent='Copied!';
+  setTimeout(()=>$('copy').textContent='Copy image + motion prompts',1500);
+};
+</script>
+</body>
+</html>
