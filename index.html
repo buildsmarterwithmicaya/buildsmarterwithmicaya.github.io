@@ -264,7 +264,7 @@ footer a{color:var(--rg2)}
       </div>
       <div class="m-wear">
       <label id="wearLbl">What she's wearing</label>
-      <input id="outfit" value="an oversized cream knit sweater">
+      <input id="outfit" placeholder="e.g. an oversized cream knit sweater">
       </div>
 
       <div class="step"><span class="lt">M</span>Motion</div>
@@ -290,9 +290,9 @@ footer a{color:var(--rg2)}
 
       <div class="step"><span class="lt">A</span>Atmosphere</div>
       <div class="m-where"><label id="placeLbl">Where she is</label>
-      <input id="place" value="a bright white kitchen"></div>
+      <input id="place" placeholder="e.g. a bright white kitchen"></div>
       <label>Details around her</label>
-      <input id="details" value="a small plant and a closed laptop on the counter">
+      <input id="details" placeholder="e.g. a small plant and a closed laptop on the counter">
       <div class="row2">
         <div><label>Light</label>
           <select id="light">
@@ -484,6 +484,7 @@ const $=id=>document.getElementById(id);
 $('action').addEventListener('change',()=>{$('actionCustom').style.display=$('action').value==='custom'?'block':'none'});
 $('vid').addEventListener('change',()=>{if($('vid').value==='lip'){$('shot').value='framed from mid-chest up with space above her head, front-facing, 50mm lens';$('angle').value='Eye level';$('action').selectedIndex=4;$('actionCustom').style.display='none';}});
 const clean=(s,fb)=>{s=(s||'').trim().replace(/[.\s]+$/,'');return s||fb};
+const exv=id=>($(id).placeholder||'').replace(/^e\.g\.\s*/,'');
 const MODES={
  twin:{hint:'Use Soul 2.0 with your Soul ID, or Seedream 5.0 Pro with your character sheet.',style:0},
  person:{hint:'Use Soul 2.0 with no character selected. Describe someone who doesn\'t exist, never a real person.',lbl:'Who they are',ph:'a woman in her sixties with short silver curls, warm brown eyes and laugh lines',sh:'Age, hair, face and one detail that makes them feel real.',wear:'What they\'re wearing',wv:'a flour-dusted apron over a blue linen shirt',do:'What they\'re doing',dv:'laughing while she kneads dough, both hands in the dough',dh:'Say where their hands are and give each one a job.',where:'Where they are',pv:'a small sunlit bakery at six in the morning',det:'shelves of fresh bread behind her',style:0,light:'Window light (left)',mood:'Joyful',alone:'Extra people show up'},
@@ -503,14 +504,14 @@ $('mode').addEventListener('change',()=>{
   $('wearLbl').textContent=c.wear||"What she's wearing";
   $('placeLbl').textContent=c.where||'Where she is';
   if(m!=='twin'){
-    $('subjLbl').textContent=c.lbl; $('subj').value=c.ph; $('subjHint').textContent=c.sh;
-    $('doLbl').textContent=c.do; $('doing').value=c.dv; $('doHint').textContent=c.dh;
-    if(c.wv) $('outfit').value=c.wv;
-    $('place').value=c.pv; $('details').value=c.det;
+    $('subjLbl').textContent=c.lbl; $('subj').placeholder='e.g. '+c.ph; $('subjHint').textContent=c.sh;
+    $('doLbl').textContent=c.do; $('doing').placeholder='e.g. '+c.dv; $('doHint').textContent=c.dh;
+    if(c.wv) $('outfit').placeholder='e.g. '+c.wv;
+    $('place').placeholder=c.pv?'e.g. '+c.pv:''; $('details').placeholder='e.g. '+c.det;
     $('look').selectedIndex=c.style;
     const pick=(id,t)=>{const o=[...$(id).options].find(o=>o.text===t);if(o)$(id).value=o.value};
     if(c.light)pick('light',c.light); if(c.mood)pick('mood',c.mood);
-  } else { $('outfit').value='an oversized cream knit sweater'; $('place').value='a bright white kitchen'; $('details').value='a small plant and a closed laptop on the counter'; $('look').selectedIndex=0; }
+  } else { $('outfit').placeholder='e.g. an oversized cream knit sweater'; $('place').placeholder='e.g. a bright white kitchen'; $('details').placeholder='e.g. a small plant and a closed laptop on the counter'; $('look').selectedIndex=0; }
   [...$('vid').options].forEach(o=>{if(o.value==='lip')o.hidden=!(m==='twin'||m==='person')});
   if($('vid').value==='lip'&&!(m==='twin'||m==='person'))$('vid').value='broll';
   if($('out').style.display==='block')$('make').click();
@@ -521,7 +522,7 @@ const genShot=v=>v.replace(/ of her face/,'').replace(/from the shoulders up/,''
 const genAngle=v=>v.replace(/ at her, confident and powerful/,'').replace(/ looking down at her/,'').replace(/, her face turned slightly from the camera/,'').replace(/Over-the-shoulder view from behind her/,'From slightly behind').replace(/From behind as she looks back over her shoulder/,'From behind');
 $('make').addEventListener('click',()=>{
   const v=$('vid').value, m=curMode;
-  const outfit=clean($('outfit').value,'a simple cream top');
+  const outfit=clean($('outfit').value,exv('outfit')||'a simple cream top');
   let subjLine, action;
   if(m==='twin'){
     const lock=clean($('lock').value,'the same woman from my reference');
@@ -533,8 +534,8 @@ $('make').addEventListener('click',()=>{
     action=clean($('doing').value,MODES[m].dv);
   }
   action=action.charAt(0).toUpperCase()+action.slice(1);
-  let place=m==='place'?'':clean($('place').value,'a bright, tidy room');
-  const details=clean($('details').value,'');
+  let place=m==='place'?'':clean($('place').value,exv('place')||'a bright, tidy room');
+  const details=clean($('details').value,exv('details'));
   const atm=[place,details,$('light').value,$('mood').value.replace(' mood','')+' mood'].filter(Boolean).join(', ');
   const atmo=atm.charAt(0).toUpperCase()+atm.slice(1);
   const focus=m==='twin'?'focus on her eyes':m==='person'?'focus on their eyes':m==='animal'?'focus on its eyes':m==='product'?'focus on the product':'';
