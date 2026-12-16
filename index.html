@@ -375,11 +375,13 @@ footer a{color:var(--rg2)}
       <label class="chk"><input type="checkbox" id="xText"> Random text or logos appear</label>
       <label class="chk"><input type="checkbox" id="xObj"> Objects look melted or floating</label>
       <label class="chk"><input type="checkbox" id="xJewel"> Too much jewelry</label>
+      <label class="chk"><input type="checkbox" id="xSmile"> Smile or teeth look fake</label>
 
       <button class="btn dark" id="make">Build my prompt</button>
       <div class="out" id="out" style="display:none"></div>
       <button class="btn" id="copy" style="display:none">Copy prompt</button>
-      <div class="refine" id="refine" style="display:none"><span class="lt">R</span><div><b>Refine.</b> Works with Higgsfield Soul, Nano Banana Pro, GPT Image and other tools that take a trained character or reference photos. No single tool is best for everyone, so test one cheap generation first. Then check the hands, eyes, jewelry and edges, and change one thing at a time.</div></div>
+      <div class="refine" id="refine" style="display:none"><span class="lt">R</span><div><b>Refine.</b> Works with Higgsfield Soul 2.0 with your Soul ID, Seedream 5.0 Pro with your character sheet, Nano Banana 3, and other tools that take a trained character or reference photos. No single tool is best for everyone. Once you like your prompt, run 2 or 3 generations and keep the one that looks most like you. Then check the hands, eyes, jewelry and edges. If one small thing is off, fix it with an edit instead of starting over, so everything you liked stays the same.</div></div>
+      <div class="hint" id="tips" style="display:none;margin-top:12px"><b>Need real words on a sign, page or screen?</b> Small text usually comes out as gibberish. Fix it with an edit afterwards: use Nano Banana 3, upload your image as the reference, type exactly what the text should say, and add "no other changes."<br><br><b>Prompt blocked?</b> Reword it in calm, descriptive language instead of pressing generate again.</div>
       <div class="hint" style="margin-top:12px">Want six complete photoshoots done for you, 63 looks plus motion prompts? <a href="https://payhip.com/b/Dcal9" style="color:var(--rgD)">Get The AI Twin Photoshoot Pack →</a></div>
     </div>
 </div>
@@ -457,13 +459,14 @@ $('make').addEventListener('click',()=>{
   if($('xText').checked) add('Clean surfaces with no text, logos or watermarks anywhere.');
   if($('xObj').checked) add('Every object whole, solid and physically real, resting naturally where it belongs.');
   if($('xJewel').checked) add('Only her signature jewelry, simple and elegant.');
+  if($('xSmile').checked) add('A soft, natural closed-lip smile, lips together.');
   const t=`SUBJECT: ${lock}, wearing ${outfit}.
 MOTION: ${action}.
 ATMOSPHERE: ${place}${details?', '+details:''}, ${$('light').value}, ${$('mood').value}.
 REALISM & STYLE: ${$('look').value}.
 TECHNICAL: ${$('angle').value}, ${$('shot').value}, focus on her eyes, ${bg}${third}, ${$('size').value}.
 `+(ex?`\nEXCLUSIONS: ${ex}`:'');
-  $('out').textContent=t.trim(); $('out').style.display='block'; $('copy').style.display='block'; $('refine').style.display='flex'; $('copy').textContent='Copy prompt';
+  $('out').textContent=t.trim(); $('out').style.display='block'; $('copy').style.display='block'; $('refine').style.display='flex'; $('tips').style.display='block'; $('copy').textContent='Copy prompt';
 });
 document.querySelector('.b').addEventListener('input',e=>{if($('out').style.display==='block'&&e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')$('make').click();});
 document.querySelector('.b').addEventListener('change',e=>{if($('out').style.display==='block'&&e.target.id!=='actionCustom')$('make').click();});
