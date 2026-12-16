@@ -214,16 +214,35 @@ footer a{color:var(--rg2)}
   <div class="num">03</div>
   <div class="k" style="margin-top:14px">Free tool</div>
   <h2>The SMARTER <em>Prompt Builder</em></h2>
-  <p class="lead" style="font-size:14px">Fill in the boxes and get a complete AI twin image prompt, built on the same SMARTER framework behind every look in my Photoshoot Pack.</p>
+  <p class="lead" style="font-size:14px">Fill in the boxes and get a complete image prompt for your AI twin, a person you create, an animal, your product or a place, built on the same SMARTER framework behind every look in my Photoshoot Pack.</p>
     <div class="card light b">
+      <label>What are you making?</label>
+      <select id="mode">
+        <option value="twin">My AI twin</option>
+        <option value="person">A person I create</option>
+        <option value="animal">An animal or wildlife</option>
+        <option value="product">My product</option>
+        <option value="place">A place</option>
+      </select>
+      <div class="hint" id="modeHint"></div>
       <div class="step"><span class="lt">S</span>Subject</div>
+      <div class="m-twin">
       <label>Your twin lock (how she always looks)</label>
       <textarea id="lock">the same woman from my reference, dark brown hair in soft loose waves with a center part, falling past her shoulders, brown eyes, slim build, small gold hoop earrings, natural makeup</textarea>
       <div class="hint">Make it yours: exact hair color (be specific, it's the #1 thing that drifts), hair style and length, eye color, build, one signature detail. Use the same lock every time.</div>
-      <label>What she's wearing</label>
+      </div>
+      <div class="m-gen" style="display:none">
+      <label id="subjLbl">Who they are</label>
+      <textarea id="subj"></textarea>
+      <div class="hint" id="subjHint"></div>
+      </div>
+      <div class="m-wear">
+      <label id="wearLbl">What she's wearing</label>
       <input id="outfit" value="an oversized cream knit sweater">
+      </div>
 
       <div class="step"><span class="lt">M</span>Motion</div>
+      <div class="m-twin">
       <label>What she's doing</label>
       <select id="action">
         <option>holding a ceramic mug with both hands close to her chest, looking out the window with a calm half-smile</option>
@@ -236,10 +255,16 @@ footer a{color:var(--rg2)}
       </select>
       <input id="actionCustom" placeholder="e.g. sitting on the sofa, legs tucked under her, reading a book held in both hands" style="display:none;margin-top:8px">
       <div class="hint">Always say where her hands are. Give each hand one clear job.</div>
+      </div>
+      <div class="m-gen" style="display:none">
+      <label id="doLbl">What's happening</label>
+      <input id="doing">
+      <div class="hint" id="doHint"></div>
+      </div>
 
       <div class="step"><span class="lt">A</span>Atmosphere</div>
-      <label>Where she is</label>
-      <input id="place" value="a bright white kitchen">
+      <div class="m-where"><label id="placeLbl">Where she is</label>
+      <input id="place" value="a bright white kitchen"></div>
       <label>Details around her</label>
       <input id="details" value="a small plant and a closed laptop on the counter">
       <div class="row2">
@@ -312,6 +337,9 @@ footer a{color:var(--rg2)}
             <option value="Classic black-and-white portrait, rich contrast, fine grain, photorealistic, natural skin texture with visible pores">Black and white</option>
             <option value="Early-2000s digital point-and-shoot camera photo, slight flash, casual and nostalgic, photorealistic, natural skin texture">Digital camera</option>
             <option value="Handheld creator-style photo, casual and authentic, modern phone camera, photorealistic, natural skin texture with visible pores">Creator vlog</option>
+            <option value="Shot like a wildlife documentary with a long telephoto lens, photorealistic, natural color, fine fur and feather detail">Wildlife documentary</option>
+            <option value="Clean commercial product photo, photorealistic, true-to-life color and materials, crisp detail">Product photo</option>
+            <option value="Travel-magazine photo, photorealistic, rich but natural color, crisp detail">Travel magazine</option>
           </select>
 
       <div class="step"><span class="lt">T</span>Technical</div>
@@ -368,14 +396,14 @@ footer a{color:var(--rg2)}
       <textarea id="excl" placeholder="Write it as what a clean photo looks like, e.g. She is the only person in the frame. Realistic hands with five natural fingers. Clean surfaces with no text or logos."></textarea>
       <div class="hint">Describe what you want instead of listing "no's." AI follows "she is the only person in the frame" better than "no extra people." Leave it blank to skip.</div>
       <div class="hint" style="margin-top:10px">Common fixes: tick any before you build, or after. If a result came out wrong, tick the fix and your prompt updates right away.</div>
-      <label class="chk"><input type="checkbox" id="xHands"> Hands look weird</label>
-      <label class="chk"><input type="checkbox" id="xAlone"> Extra people show up</label>
-      <label class="chk"><input type="checkbox" id="xFace"> Face doesn't look like me</label>
+      <label class="chk m-hands"><input type="checkbox" id="xHands"> Hands look weird</label>
+      <label class="chk"><input type="checkbox" id="xAlone"> <span id="aloneLbl">Extra people show up</span></label>
+      <label class="chk m-face"><input type="checkbox" id="xFace"> Face doesn't look like me</label>
       <label class="chk"><input type="checkbox" id="xSkin"> Skin looks plastic or airbrushed</label>
       <label class="chk"><input type="checkbox" id="xText"> Random text or logos appear</label>
       <label class="chk"><input type="checkbox" id="xObj"> Objects look melted or floating</label>
-      <label class="chk"><input type="checkbox" id="xJewel"> Too much jewelry</label>
-      <label class="chk"><input type="checkbox" id="xSmile"> Smile or teeth look fake</label>
+      <label class="chk m-people"><input type="checkbox" id="xJewel"> Too much jewelry</label>
+      <label class="chk m-people"><input type="checkbox" id="xSmile"> Smile or teeth look fake</label>
 
       <button class="btn dark" id="make">Build my prompt</button>
       <div class="out" id="out" style="display:none"></div>
@@ -395,10 +423,11 @@ footer a{color:var(--rg2)}
   <div class="studio">
     <img src="media/twin_studio.jpg" alt="Micaya's AI twin in her AI content studio">
     <div class="t">
-      <span class="tag" style="color:var(--rg2);border-color:var(--rg2)">COMING SOON</span>
+      <span class="tag" style="color:var(--rg2);border-color:var(--rg2)">COMING SOON · DOORS OPEN DEC 21</span>
       <p class="small" style="color:#D9D2CC;font-size:14px">A community for women elevating their brand with AI. Step-by-step lessons to find your brand look, build your newsletter, landing page and first digital product, create your AI twin, clone your voice and make cinematic content, with like-minded women building alongside you.</p>
       <div class="rule"></div>
       <p class="it" style="font-size:20px;color:#F6F1EA">One-time payment. Lifetime access.</p>
+      <a class="btn ghost" href="https://www.skool.com/build-smarter-with-micaya-3773/about">See what's inside the Studio</a>
     </div>
   </div>
   <p class="muted" style="margin-top:18px">Join the free early-access list and you'll be the first to know when doors open, before anyone else.</p>
@@ -439,32 +468,82 @@ const $=id=>document.getElementById(id);
 $('action').addEventListener('change',()=>{$('actionCustom').style.display=$('action').value==='custom'?'block':'none'});
 $('vid').addEventListener('change',()=>{if($('vid').value==='lip'){$('shot').value='framed from mid-chest up with space above her head, front-facing, 50mm lens';$('angle').value='Eye level';$('action').selectedIndex=4;$('actionCustom').style.display='none';}});
 const clean=(s,fb)=>{s=(s||'').trim().replace(/[.\s]+$/,'');return s||fb};
+const MODES={
+ twin:{hint:'Use Soul 2.0 with your Soul ID, or Seedream 5.0 Pro with your character sheet.',style:0},
+ person:{hint:'Use Soul 2.0 with no character selected. Describe someone who doesn\'t exist, never a real person.',lbl:'Who they are',ph:'a woman in her sixties with short silver curls, warm brown eyes and laugh lines',sh:'Age, hair, face and one detail that makes them feel real.',wear:'What they\'re wearing',wv:'a flour-dusted apron over a blue linen shirt',do:'What they\'re doing',dv:'laughing while she kneads dough, both hands in the dough',dh:'Say where their hands are and give each one a job.',where:'Where they are',pv:'a small sunlit bakery at six in the morning',det:'shelves of fresh bread behind her',style:0,light:'Window light (left)',mood:'Joyful',alone:'Extra people show up'},
+ animal:{hint:'Nano Banana 3 works well here. Name the exact species.',lbl:'The animal',ph:'a snow leopard',sh:'Name the exact species, plus one detail like frost on its whiskers.',do:'What it\'s doing',dv:'resting on a rocky ledge, frost on its whiskers',dh:'One clear action reads more real than a busy scene.',where:'Where it is',pv:'a snowy mountain ridge',det:'mountains fading into mist behind it',style:11,light:'Sunrise',mood:'Peaceful',alone:'Extra animals or people show up'},
+ product:{hint:'Use Nano Banana 3 and upload a clear photo of your product as the reference.',lbl:'Your product',ph:'the product in my uploaded photo, kept exactly as it is',sh:'Keep the words "kept exactly as it is" so the label and shape don\'t change.',do:'How it\'s shown',dv:'sitting on the table next to a cappuccino, a hand reaching in to pick it up',dh:'A hand or a moment of use makes it feel real.',where:'Where it is',pv:'a white marble café table',det:'a cappuccino and a small vase of flowers beside it',style:12,light:'Window light (left)',mood:'Calm morning',alone:'People or extra products show up'},
+ place:{hint:'Nano Banana 3 works well here. Describe it the way it looks with no one there.',lbl:'The place',ph:'an empty rooftop terrace in Santorini, whitewashed walls and blue domes',sh:'Name the place and two or three things that make it recognizable.',do:'What\'s in the scene',dv:'two cushioned chairs facing the sea, a sheer curtain moving in the breeze',dh:'Small movement like curtains or water makes a good B-roll start frame.',where:'',pv:'',det:'warm light on the whitewashed stone',style:13,light:'Golden hour',mood:'Dreamy',alone:'People show up'}
+};
+let curMode='twin';
+const show=(sel,on)=>document.querySelectorAll(sel).forEach(e=>e.style.display=on?'':'none');
+$('mode').addEventListener('change',()=>{
+  const m=$('mode').value, c=MODES[m]; curMode=m;
+  $('modeHint').textContent=c.hint;
+  show('.m-twin',m==='twin'); show('.m-gen',m!=='twin');
+  show('.m-wear',m==='twin'||m==='person'); show('.m-where',m!=='place');
+  show('.m-face',m==='twin'); show('.m-people',m==='twin'||m==='person'); show('.m-hands',m!=='place'&&m!=='animal');
+  $('aloneLbl').textContent=c.alone||'Extra people show up';
+  $('wearLbl').textContent=c.wear||"What she's wearing";
+  $('placeLbl').textContent=c.where||'Where she is';
+  if(m!=='twin'){
+    $('subjLbl').textContent=c.lbl; $('subj').value=c.ph; $('subjHint').textContent=c.sh;
+    $('doLbl').textContent=c.do; $('doing').value=c.dv; $('doHint').textContent=c.dh;
+    if(c.wv) $('outfit').value=c.wv;
+    $('place').value=c.pv; $('details').value=c.det;
+    $('look').selectedIndex=c.style;
+    const pick=(id,t)=>{const o=[...$(id).options].find(o=>o.text===t);if(o)$(id).value=o.value};
+    if(c.light)pick('light',c.light); if(c.mood)pick('mood',c.mood);
+  } else { $('outfit').value='an oversized cream knit sweater'; $('place').value='a bright white kitchen'; $('details').value='a small plant and a closed laptop on the counter'; $('look').selectedIndex=0; }
+  [...$('vid').options].forEach(o=>{if(o.value==='lip')o.hidden=!(m==='twin'||m==='person')});
+  if($('vid').value==='lip'&&!(m==='twin'||m==='person'))$('vid').value='broll';
+  if($('out').style.display==='block')$('make').click();
+});
+$('modeHint').textContent=MODES.twin.hint;
+const people=()=>curMode==='twin'||curMode==='person';
+const genShot=v=>v.replace(/ of her face/,'').replace(/from the shoulders up/,'').replace(/her full body small in the scene/,'the subject small in the scene').replace(/head to toe in frame/,'the whole subject in frame').replace(/framed from mid-chest up with space above her head, front-facing/,'medium shot').replace(/ from the waist up/,'').replace(/three-quarter shot from the knees up/,'medium-wide shot').replace(/,\s*,/g,',').replace(/\s+,/g,',');
+const genAngle=v=>v.replace(/ at her, confident and powerful/,'').replace(/ looking down at her/,'').replace(/, her face turned slightly from the camera/,'').replace(/Over-the-shoulder view from behind her/,'From slightly behind').replace(/From behind as she looks back over her shoulder/,'From behind');
 $('make').addEventListener('click',()=>{
-  const v=$('vid').value;
-  const lock=clean($('lock').value,'the same woman from my reference');
+  const v=$('vid').value, m=curMode;
   const outfit=clean($('outfit').value,'a simple cream top');
-  let action=$('action').value==='custom'?clean($('actionCustom').value,'standing naturally, hands relaxed at her sides, soft smile'):$('action').value;
+  let subjLine, action;
+  if(m==='twin'){
+    const lock=clean($('lock').value,'the same woman from my reference');
+    subjLine=`${lock}, wearing ${outfit}`;
+    action=$('action').value==='custom'?clean($('actionCustom').value,'standing naturally, hands relaxed at her sides, soft smile'):$('action').value;
+  } else {
+    subjLine=clean($('subj').value,MODES[m].ph);
+    if(m==='person') subjLine+=`, wearing ${outfit}`;
+    action=clean($('doing').value,MODES[m].dv);
+  }
   action=action.charAt(0).toUpperCase()+action.slice(1);
-  let place=clean($('place').value,'a bright, tidy room');place=place.charAt(0).toUpperCase()+place.slice(1);
+  let place=m==='place'?'':clean($('place').value,'a bright, tidy room');
   const details=clean($('details').value,'');
-  const bg=v==='still'?'background softly blurred':'the whole scene behind her in sharp focus';
-  const third=$('third').value?', '+$('third').value:'';
+  const atm=[place,details,$('light').value,$('mood').value.replace(' mood','')+' mood'].filter(Boolean).join(', ');
+  const atmo=atm.charAt(0).toUpperCase()+atm.slice(1);
+  const focus=m==='twin'?'focus on her eyes':m==='person'?'focus on their eyes':m==='animal'?'focus on its eyes':m==='product'?'focus on the product':'';
+  const bg=m==='place'?'everything in sharp focus':v==='still'?'background softly blurred':'the whole scene behind in sharp focus';
+  const third=$('third').value?', '+$('third').value.replace('subject','the subject'):'';
+  const shot=people()?$('shot').value:genShot($('shot').value).replace(/,?\s*\d+mm lens/,'');
+  const angle=people()?$('angle').value:genAngle($('angle').value);
   let ex=clean($('excl').value,'');
   if(ex) ex+='.';
   const add=s=>{ex=(ex?ex+' ':'')+s};
-  if($('xHands').checked) add('Realistic hands with five natural fingers, each hand with one clear job.');
-  if($('xAlone').checked) add('She is the only person in the frame.');
-  if($('xFace').checked) add('Her face matches the reference exactly.');
-  if($('xSkin').checked) add('Natural skin texture with visible pores, no airbrushed or waxy look.');
-  if($('xText').checked) add('Clean surfaces with no text, logos or watermarks anywhere.');
+  const who=m==='twin'?'She is':m==='person'?'They are':'';
+  if($('xHands').checked&&m!=='place'&&m!=='animal') add(m==='product'?'Any hand in the frame is realistic, with five natural fingers.':'Realistic hands with five natural fingers, each hand with one clear job.');
+  if($('xAlone').checked) add(people()?`${who} the only person in the frame.`:m==='animal'?'It is the only animal in the frame, with no people.':m==='product'?'Only the product and the props described are in the frame.':'The space is empty.');
+  if($('xFace').checked&&m==='twin') add('Her face matches the reference exactly.');
+  if($('xSkin').checked) add(people()?'Natural skin texture with visible pores, no airbrushed or waxy look.':'Natural, true-to-life textures, nothing plastic or overly smooth.');
+  if($('xText').checked) add(m==='product'?'No text or logos other than what is on the product itself.':'Clean surfaces with no text, logos or watermarks anywhere.');
   if($('xObj').checked) add('Every object whole, solid and physically real, resting naturally where it belongs.');
-  if($('xJewel').checked) add('Only her signature jewelry, simple and elegant.');
-  if($('xSmile').checked) add('A soft, natural closed-lip smile, lips together.');
-  const t=`SUBJECT: ${lock}, wearing ${outfit}.
+  if($('xJewel').checked&&people()) add('Only simple, elegant jewelry.');
+  if($('xSmile').checked&&people()) add('A soft, natural closed-lip smile, lips together.');
+  const tech=[angle,shot,focus,bg+third,$('size').value].filter(Boolean).join(', ');
+  const t=`SUBJECT: ${subjLine}.
 MOTION: ${action}.
-ATMOSPHERE: ${place}${details?', '+details:''}, ${$('light').value}, ${$('mood').value}.
+ATMOSPHERE: ${atmo}.
 REALISM & STYLE: ${$('look').value}.
-TECHNICAL: ${$('angle').value}, ${$('shot').value}, focus on her eyes, ${bg}${third}, ${$('size').value}.
+TECHNICAL: ${tech}.
 `+(ex?`\nEXCLUSIONS: ${ex}`:'');
   $('out').textContent=t.trim(); $('out').style.display='block'; $('copy').style.display='block'; $('refine').style.display='flex'; $('tips').style.display='block'; $('copy').textContent='Copy prompt';
 });
