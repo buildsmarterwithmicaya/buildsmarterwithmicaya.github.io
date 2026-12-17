@@ -104,6 +104,8 @@ video::-webkit-media-controls{display:none!important}
 .studio img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;display:block}
 .studio .t{padding:20px 18px;background:#0F2140}
 .bh-form{margin-top:16px;min-height:120px}
+#free-prompt .bh-form div{display:flex;justify-content:center}
+#free-prompt .bh-form iframe{flex:none;width:400px!important;max-width:none!important;transform:scale(var(--bhs,1))!important;transform-origin:top center!important;margin-bottom:calc((var(--bhs,1) - 1) * 96px)!important}
 .fine{font-size:12px;color:#9FA9BD;margin-top:8px;text-align:center}
 .cream .fine{color:var(--mute)}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:16px;border-top:1px solid var(--line)}
@@ -139,9 +141,8 @@ footer a{color:var(--rg2)}
 </div>
 </section>
 
-<section class="band navy" id="weekly" style="padding-top:8px">
+<section class="band navy" id="weekly" style="padding-top:24px">
 <div class="wrap">
-  <img src="media/about_me.jpg" alt="About me: Micaya's AI twin in a blush pink suit on a navy chair, with handwritten notes" style="width:100%;display:block;border:1px solid rgba(226,184,166,.55);margin-bottom:22px">
   <div style="border:1px solid rgba(226,184,166,.55);background:rgba(255,255,255,.04);padding:28px 20px 26px">
     <div style="text-align:center">
       <div class="k">Free every week</div>
@@ -603,6 +604,10 @@ box.insertAdjacentHTML('beforeend', free ? '<p class="muted" style="text-align:c
   ['touchstart','touchend','pointerdown','scroll','click'].forEach(function(e){window.addEventListener(e,function h(){kick();window.removeEventListener(e,h);},{passive:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
 })();
+</script>
+<script>
+/* Center the beehiiv free-kit form: its form is a fixed 400px wide, so the frame is 400px and centered (CSS above), scaled down to fit on narrow phones */
+(function(){function fit(){document.querySelectorAll('#free-prompt .bh-form').forEach(function(d){d.style.setProperty('--bhs',Math.min(1,d.clientWidth/400))})}fit();window.addEventListener('resize',fit)})();
 </script>
 </body>
 </body>
