@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
 <meta name="robots" content="noindex">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Content Studio Planner</title>
 <meta name="claude:search" content="An all-in-one, beginner-friendly content planner for creators. A Start here page walks you through today's post step by step, with a week and month content calendar of post cards (hook, caption, hashtags, cover, status), an idea wheel and idea bank, an AI twin photo list and mood board with uploads, an Instagram grid preview you can reorder, and a savings goal jar, all restyled in your own brand color. Navy and rose-gold luxury design. Also called a content calendar, social media planner or creator dashboard.">
@@ -302,6 +302,8 @@ header h1 em{font-size:1.12em}
 .editing-on .editnote{display:block}
 .btn.alt{background:none;border:1.5px solid var(--acc);color:var(--rg)}
 .tile .ty{position:absolute;right:7px;top:7px;width:20px;height:20px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+.tile .gplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(14,26,51,.62);border:2px solid #D9A38E;display:grid;place-items:center;pointer-events:none}
+.pvbox{margin:10px 0 4px;display:grid;gap:8px;justify-items:center}.pvbox video{width:100%;max-width:340px;aspect-ratio:9/16;border-radius:14px;background:#0E1A33;border:2px solid #D9A38E}
 .tile .dt{position:absolute;left:6px;top:6px;font:700 10px Montserrat;background:rgba(14,26,51,.7);color:#F4EBE3;padding:3px 7px;border-radius:999px}
 .tile.nocv{display:grid;place-items:center;text-align:center;padding:10px;border:1px dashed var(--line);font-size:12px;color:var(--mute)}
 .tile.lift{opacity:.25}
@@ -739,6 +741,7 @@ const postSheet=(id,isNew,focus)=>{const p=S.posts.find(x=>x.id===id);if(!p)retu
   const pillars=[...new Set([...(S.pillars||[]),p.pillar].filter(Boolean))];
   open(`${head(isNew?'New <em>post</em>':'Post <em>card</em>')}
   <p class="hint">Everything saves as you type. Fill in what you know now and come back for the rest.</p>
+  ${p.video?`<div class="pvbox"><video src="${esc(p.video)}" controls playsinline preload="metadata" ${has(p.cover)?`poster="${esc(IMG[p.cover]||'')}"`:''}></video><button type="button" class="mini" id="pvid">⤢ Watch full screen</button></div>`:''}
   <label for="pt">What's this post about? (only you see this)</label><input id="pt" value="${esc(p.t)}" maxlength="80">
   <div class="g2"><div><label for="pdt">Day</label><input id="pdt" type="date" value="${p.date}"></div><div><label for="ptm">Time</label><input id="ptm" type="time" value="${p.time}"></div></div>
   <div class="g2"><div><label for="py">Format</label><select id="py">${TYPES.map(d=>`<option${d===p.y?' selected':''}>${d}</option>`).join('')}</select></div><div><label for="ppl">Pillar</label><select id="ppl"><option value="">None</option>${pillars.map(d=>`<option${d===p.pillar?' selected':''}>${esc(d)}</option>`).join('')}</select></div></div>
@@ -754,7 +757,6 @@ const postSheet=(id,isNew,focus)=>{const p=S.posts.find(x=>x.id===id);if(!p)retu
   <input id="pcta" value="${esc(p.cta)}" placeholder="Comment PROMPT and I'll send it to you" style="margin-top:6px">
   <label for="ptag">Hashtags</label><input id="ptag" value="${esc(p.tags)}" placeholder="#contentcreator #aiforbusiness">
   <label for="pmd">Where the video or slides are saved</label><input id="pmd" value="${esc(p.media||'')}" placeholder="Desktop › Content › Jan 08 › video.mp4"><div class="row" style="margin-top:6px"><label style="margin:0;display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" id="pmok" ${p.mok?'checked':''} style="width:22px;height:22px"> Video or slides are finished</label>${p.media?'<button class="mini" id="pmcopy">Copy file location</button>':''}</div>
-  ${p.video?`<label>Finished video</label><button type="button" class="btn" id="pvid">▶ Watch video</button>`:''}
   ${has(p.cover)?`<label>${p.slides&&p.slides.length?`All ${postImgs(p).length} slides · tap to view large`:'View the post large'}</label><div class="kslides">${postImgs(p).map((k,i)=>`<button type="button" data-view="${i}" style="${bgi(k)}" aria-label="View slide ${i+1} large"><i>${i+1}</i></button>`).join('')}</div>`:''}
   ${p.y==='Reel'||hasScr(p)?`<label for="pscr">Script (what's said in the video)</label><textarea id="pscr" rows="8" placeholder="Question: …&#10;Answer: …&#10;Close: …">${esc(p.script||'')}</textarea>
   <label>Script approval</label><div class="pills" id="psok">${['yes','no',''].map(v=>`<button data-sk="${v}" class="${(p.sok||'')===v?'on':''}">${SOK[v][1]}</button>`).join('')}</div>
@@ -830,7 +832,7 @@ const PIN='<span class="pinb" title="Pinned"><svg viewBox="0 0 24 24" fill="#fff
 const monthOpts=()=>{const ms=S.posts.map(p=>p.date.slice(0,7)).filter(Boolean).sort();const now=TODAY.slice(0,7);let a=ms[0]&&ms[0]<now?ms[0]:now;const endD=new Date(+now.slice(0,4),+now.slice(5,7)-1+12,1);let b=ds(endD).slice(0,7);if(ms.length&&ms[ms.length-1]>b)b=ms[ms.length-1];const out=[];let y=+a.slice(0,4),m=+a.slice(5,7)-1;while(true){const k=`${y}-${String(m+1).padStart(2,'0')}`;out.push(k);if(k>=b)break;m++;if(m>11){m=0;y++}}return out};
 const drawGrid=()=>{const opts=monthOpts();if(gf!=='all'&&!opts.includes(gf))gf='all';$('gmonth').innerHTML=`<option value="all"${gf==='all'?' selected':''}>All planned posts</option>`+opts.map(k=>{const n=S.posts.filter(p=>p.date.slice(0,7)===k).length;return`<option value="${k}"${gf===k?' selected':''}>${new Date(+k.slice(0,4),+k.slice(5,7)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'})}${n?' · '+n+' posts':''}</option>`}).join('');
   const ps=gridPosts();
-  $('ig').innerHTML=ps.map(p=>{const D=pd(p.date).toLocaleDateString('en-US',{month:'short',day:'numeric'});return has(p.cover)?`<div class="tile${p.pin?' pinned':''}" data-g="${p.id}" style="${bgi(p.cover)}" role="button" tabindex="0" aria-label="${p.pin?'Pinned: ':''}${esc(p.t)}, ${D}"><span class="dt">${D}</span>${ICON[p.y]||''}${p.pin?PIN:''}</div>`:`<div class="tile nocv" data-g="${p.id}" role="button" tabindex="0"><span><b>${D}</b><br>${esc(p.t)}<br>No cover yet</span></div>`}).join('')||'<p class="small" style="grid-column:1/-1;padding:16px">Plan a post in the Calendar and add a cover to see your grid.</p>';
+  $('ig').innerHTML=ps.map(p=>{const D=pd(p.date).toLocaleDateString('en-US',{month:'short',day:'numeric'});return has(p.cover)?`<div class="tile${p.pin?' pinned':''}" data-g="${p.id}" style="${bgi(p.cover)}" role="button" tabindex="0" aria-label="${p.pin?'Pinned: ':''}${esc(p.t)}, ${D}"><span class="dt">${D}</span>${ICON[p.y]||''}${p.pin?PIN:''}${p.video?'<span class="gplay" aria-label="Has video"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>':''}</div>`:`<div class="tile nocv" data-g="${p.id}" role="button" tabindex="0"><span><b>${D}</b><br>${esc(p.t)}<br>No cover yet</span></div>`}).join('')||'<p class="small" style="grid-column:1/-1;padding:16px">Plan a post in the Calendar and add a cover to see your grid.</p>';
   const np=S.posts.filter(p=>p.pin).length;$('ig').insertAdjacentHTML('afterbegin',np?`<p class="pinnote">Pinned row · stays on top</p>`:'');if(np===3){const t=$('ig').querySelectorAll('.tile');if(t[np-1])t[np-1].insertAdjacentHTML('afterend','<p class="pinnote">Your feed, newest first</p>')}
   $('av').textContent=(S.brand||S.name||'Y')[0].toUpperCase();$('pname').textContent=S.brand||S.name||'Your brand';$('pstats').textContent=`${ps.length} posts shown · ${ps.filter(p=>has(p.cover)).length} with covers`};
 $('gdates').onclick=e=>{const on=$('ig').classList.toggle('nodates');e.target.textContent='Dates: '+(on?'off':'on');e.target.setAttribute('aria-pressed',String(!on))};
