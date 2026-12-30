@@ -52,6 +52,9 @@ label{display:block;font-size:13px;font-weight:500;color:var(--mute);margin:14px
 @keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /*THEMES*/
+:root[data-theme=t6]{--soft:#F3ECE3}:root[data-theme=t6] .hnote{background:#F3ECE3!important;color:#3D4459!important}
+:root:is([data-bg=ivory],[data-bg=studio]) :is(.added,.fup,[style*="color:#8FD4B2"]){color:#23795F!important}
+:root:is([data-bg=ivory],[data-bg=studio]) .danger{color:#B94A48;border-color:#B94A48}
 :root[data-theme=t6] :is(#sheet,dialog .sh){background:#FBF7F2!important;color:#14213D}
 :root[data-theme=t6]{color-scheme:light;--bg:#0E1A33;--bg2:#0E1A33;--card:#FBF7F2;--ink:#14213D;--mute:#5F6475;--line:rgba(217,163,142,.55);--field:#FFFFFF;--soft:rgba(255,255,255,.6);--rg:#B97C66;--acc:#D9A38E!important;--on:#14213D!important;--pill:#14213D;--pillon:#FBF7F2}
 :root[data-theme=t6] nav{background:#FBF7F2;color:#5F6475}:root[data-theme=t6] nav a,:root[data-theme=t6] #more{color:#5F6475}
@@ -661,7 +664,7 @@ const bgi=k=>has(k)?`background-image:url('${IMG[k]}')`:'';
 
 /* brand */
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
-const applyBrand=()=>{const r=document.documentElement;r.style.setProperty('--acc',S.acc);r.style.setProperty('--on',lum(S.acc)>.35?'#14213D':'#FFFFFF');r.dataset.bg=S.bg;if(S.theme)r.dataset.theme=S.theme;else delete r.dataset.theme;$('hello').textContent=S.name?`${S.name}'s studio`:'Your studio';$('brandT').textContent=S.brand||'Content Studio'};
+const applyBrand=()=>{const r=document.documentElement;r.style.setProperty('--acc',S.acc);r.style.setProperty('--on',lum(S.acc)>.35?'#14213D':'#FFFFFF');r.dataset.bg=S.bg;if(S.theme){r.dataset.theme=S.theme;r.dataset.bg=['t2','charcoal'].includes(S.theme)?'navy':'ivory'}else delete r.dataset.theme;$('hello').textContent=S.name?`${S.name}'s studio`:'Your studio';$('brandT').textContent=S.brand||'Content Studio'};
 
 /* sheet */
 const dlg=$('dlg'),sheet=$('sheet');let onClose=null;
