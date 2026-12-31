@@ -119,6 +119,13 @@ footer a{color:var(--rg2)}
 .salebar{display:block;background:var(--rg2);color:#0B1A33;text-align:center;font-family:Montserrat;font-weight:700;font-size:11px;letter-spacing:1.5px;padding:10px 12px;margin:14px 0 4px;text-decoration:none}
 .salebar span{display:block;font-weight:500;letter-spacing:.3px;margin-top:2px}
 @media (max-width:420px){h2{font-size:35px}.hero h1{font-size:40px}.look{grid-template-columns:1fr}.look .m img,.look .m video{aspect-ratio:4/3;min-height:0}.split{grid-template-columns:40% 1fr;gap:14px}}
+.pl-h{font-family:Montserrat;font-weight:800;font-size:19px;margin:26px 0 8px;text-decoration:underline;text-decoration-color:var(--rgD);text-decoration-thickness:2px;text-underline-offset:5px}
+.pl-list{margin:0;padding-left:20px;font-size:14px;line-height:1.75}
+.pl-card{margin-top:30px;padding:22px 20px 24px;background:#fff;border:1px solid rgba(14,26,51,.12);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.pl-card.pro{border:2px solid var(--rgD)}
+.pl-tag{display:inline-block;font-family:Montserrat;font-weight:700;font-size:10.5px;letter-spacing:2.5px;text-transform:uppercase;background:var(--ink,#0E1A33);color:#fff;padding:6px 12px}
+.pl-card.pro .pl-tag{background:var(--rgD);color:#0E1A33}
+.pl-shot{width:100%;display:block;margin-top:10px;border:1px solid rgba(14,26,51,.12)}
 </style>
 </head>
 <body>
@@ -169,16 +176,32 @@ footer a{color:var(--rg2)}
   <p class="lead" style="font-size:14px;margin-top:16px">Enter your email and you'll go straight to my Brand Photoshoot Kit: three headshot looks for your brand or business, with the exact prompts I used. I'll also email you a copy to keep.</p>
   <div class="bh-form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="06efd89d-79a1-41d6-8509-654af13cfd02"></script></div>
   <div class="fine">You'll also get Build Smarter Weekly, my free AI tips email. Unsubscribe anytime.</div>
-  <div id="free-planner" style="margin-top:46px;padding-top:34px;border-top:1px solid rgba(14,26,51,.14)">
-    <div class="k">Content Studio Planner</div>
-    <h2>Plan your whole month <em>in one sitting.</em></h2>
-    <img src="media/planner_compare.jpg" alt="The Content Studio Planner, Basic and Pro side by side" style="width:100%;display:block;margin-top:22px;border:7px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.12)">
-    <p class="lead" style="font-size:14px;margin-top:16px"><b>Who it's for:</b> content creators and influencers posting on more than one platform, small business owners, coaches and service providers who want to show up consistently, faceless and AI creators who batch their content, social media managers planning for clients, and anyone building a brand around a full schedule.</p>
-    <p class="lead" style="font-size:14px;margin-top:10px"><b>It helps you:</b> plan a whole month in one sitting, see your feed before you post, have every caption, cover and file ready on batch day, never start from a blank page, and see what's actually working.</p>
-    <p class="lead" style="font-size:14px;margin-top:10px"><b>Basic is free:</b> today's steps, a calendar, post kits for batch day, a grid preview of your feed, ideas, a photo shot list and a goals tracker. It works right on your phone.</p>
+</div>
+</section>
+
+<section class="band cream" id="free-planner" style="border-top:3px solid var(--rgD);box-shadow:inset 0 10px 18px -12px rgba(14,26,51,.25)">
+<div class="wrap">
+  <div class="num">03</div>
+  <div class="k" style="margin-top:14px">Content Studio Planner</div>
+  <h2>Plan your whole month <em>in one sitting.</em></h2>
+  <img src="media/planner_compare.jpg" alt="The Content Studio Planner, Basic and Pro side by side" style="width:100%;display:block;margin-top:22px;border:7px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.12)">
+  <h3 class="pl-h">Who it's for</h3>
+  <ul class="pl-list"><li>Content creators and influencers posting on more than one platform</li><li>Small business owners, coaches and service providers who want to show up consistently</li><li>Faceless and AI creators who batch their content</li><li>Social media managers planning for clients</li><li>Anyone building a brand around a full schedule</li></ul>
+  <h3 class="pl-h">It helps you</h3>
+  <ul class="pl-list"><li>Plan a whole month in one sitting</li><li>See your feed before you post</li><li>Have every caption, cover and file ready on batch day</li><li>Never start from a blank page</li><li>See what's actually working</li></ul>
+  <div class="pl-card">
+    <div class="pl-tag">Free</div>
+    <h3 class="pl-h" style="margin-top:6px">Basic is free</h3>
+    <img src="media/planner_basic_cover.jpg" alt="The free Basic planner" class="pl-shot">
+    <p class="lead" style="font-size:14px;margin-top:12px">Today's steps, a quote of the week, a calendar, post kits for batch day, a grid preview of your feed, ideas, a photo shot list and a goals tracker. It works right on your phone.</p>
     <a class="btn dark" href="planner/">Open the free planner</a>
     <div class="fine">Or comment PLANNER on any of my posts and I'll send it to you.</div>
-    <p class="lead" style="font-size:14px;margin-top:22px"><b>Pro is the full studio I use, $14.99 one-time:</b> everything in Basic plus a Brand Hub, a Production board, follower growth, a money tracker, a monthly review, the B-roll library, Brand Brain, Plan with Claude prompts that sync your whole planner with Claude, and all 17 color themes. Already using Basic? Your posts carry over.</p>
+  </div>
+  <div class="pl-card pro">
+    <div class="pl-tag">Pro · $14.99 one-time</div>
+    <h3 class="pl-h" style="margin-top:6px">Pro is the full studio I use</h3>
+    <img src="media/planner_pro_cover.jpg?v=2" alt="Content Studio Planner Pro" class="pl-shot">
+    <p class="lead" style="font-size:14px;margin-top:12px">Everything in Basic, plus a Brand Hub, a Production board, follower growth, a money tracker, a monthly review, the B-roll library, Brand Brain, Plan with Claude prompts that sync your whole planner with Claude, and all 17 color themes. Already using Basic? Your posts carry over.</p>
     <a class="btn dark" href="https://payhip.com/b/7mQzs">Get Planner Pro</a>
     <div class="fine">AI Content Studio members get Pro for $9.99 inside the community.</div>
   </div>
@@ -187,7 +210,7 @@ footer a{color:var(--rg2)}
 
 <section class="band navy" id="shop">
 <div class="wrap">
-  <div class="num">03</div>
+  <div class="num">04</div>
   <div class="k" style="margin-top:14px">The shop</div>
   <div class="salebar sale-only" hidden>EARLY BLACK FRIDAY SALE · ABOUT 30% OFF EVERY KIT<span>Ends Monday, Nov 30 at 11:59 PM ET</span></div>
   <h2>Done-for-you <em>kits.</em></h2>
@@ -243,7 +266,7 @@ footer a{color:var(--rg2)}
 
 <section class="band cream" id="builder">
 <div class="wrap">
-  <div class="num">04</div>
+  <div class="num">05</div>
   <div class="k" style="margin-top:14px">Free tool</div>
   <h2>The SMARTER <em>Prompt Builder</em></h2>
   <p class="lead" style="font-size:14px">Fill in the boxes and get a complete image prompt for your AI twin, a person you create, an animal, your product or a place, built on the same SMARTER framework behind every look in my Photoshoot Pack.</p>
@@ -449,7 +472,7 @@ footer a{color:var(--rg2)}
 
 <section class="band navy" id="weekly">
 <div class="wrap">
-  <div class="num" style="margin-bottom:22px">05</div>
+  <div class="num" style="margin-bottom:22px">06</div>
   <div style="border:1px solid rgba(226,184,166,.55);background:rgba(255,255,255,.04);padding:28px 20px 26px">
     <div style="text-align:center">
       <div class="k">Free weekly newsletter</div>
@@ -476,7 +499,7 @@ footer a{color:var(--rg2)}
 <!-- PINNED (Dec 17 2026): "My AI toolkit" section hidden until all affiliate links are in. Remove this comment wrapper to bring it back.
 <section class="band cream">
 <div class="wrap">
-  <div class="num">05</div>
+  <div class="num">07</div>
   <div class="k" style="margin-top:14px">My AI toolkit</div>
   <h2>The tools <em>I build with.</em></h2>
   <p class="muted">Some of these are affiliate links: if you sign up through them, I may earn a commission at no extra cost to you.</p>
