@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Content Studio Planner</title>
+<title>Content Studio Planner · Basic</title>
 <meta name="claude:search" content="An all-in-one, beginner-friendly content planner for creators. A Start here page walks you through today's post step by step, with a week and month content calendar of post cards (hook, caption, hashtags, cover, status), an idea wheel and idea bank, an AI twin photo list and mood board with uploads, an Instagram grid preview you can reorder, and a savings goal jar, all restyled in your own brand color. Navy and rose-gold luxury design. Also called a content calendar, social media planner or creator dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&family=Poppins:wght@400;500;600&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -570,6 +570,102 @@ header h1 em{font-size:1.12em}
   </div>
   </div>
 </section>
+<!-- PRO MODULE -->
+<style>
+.pro-tag{justify-self:start;width:max-content;font:700 9px Montserrat;letter-spacing:1px;background:var(--rg,#D9A38E);color:#14213D;border-radius:999px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.tr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.tr.done .tt{text-decoration:line-through;opacity:.6}.tr.skip{opacity:.5}
+.tr input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc)}
+.tr .dc{font:600 11px Montserrat;color:var(--rg);display:block;margin-top:2px}
+.tr .acts{display:flex;gap:4px}.tr .acts button{font-size:12px;padding:6px 10px;min-height:32px;border:1px solid var(--line);border-radius:999px}
+.tr .acts button.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.hsw{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.hsw label{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;font-size:13px;font-weight:600}
+.hsw input[type=color]{height:44px;padding:2px;cursor:pointer}
+.logo-box{width:110px;height:110px;border-radius:18px;border:1px dashed var(--line);display:grid;place-items:center;background:center/contain no-repeat;background-color:var(--soft);font-size:12px;color:var(--mute);text-align:center;cursor:pointer}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:10px;overflow-x:auto;padding-bottom:8px;margin-top:12px}
+.lane{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:10px;min-height:120px}
+.lane h4{margin:0 0 8px;font:700 13px Montserrat;letter-spacing:1px;text-transform:uppercase;color:var(--rg)}
+.card{display:block;width:100%;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--panel,var(--field));margin-top:6px;font-size:14px}
+.card small{display:block;font:600 11px Montserrat;color:var(--mute);margin-top:4px}
+.card.ok small::after{content:" · script approved ✓";color:var(--acc)}
+.card.fix small::after{content:" · needs changes";color:#C0563E}
+.stat{padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.stat b{display:block;font:900 26px Montserrat}.stat span{font-size:13px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:12px}
+.ftab{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}.ftab td,.ftab th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.lockcard{position:relative;z-index:3}
+.locked>:not(.lockcard){filter:blur(3px);pointer-events:none;user-select:none;opacity:.75}
+.upg{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.upg ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+</style>
+
+<section id="hub" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/></svg></div><div><p class="kick">Pro</p><h2>Brand <em>Hub</em></h2><p class="small">Your logo, colors, fonts, links, best hooks and your "later" list, all in one place.</p></div></div>
+  <div class="cols">
+    <div class="panel"><h3 style="font-size:20px">Brand <em>kit</em></h3>
+      <div class="row" style="margin-top:12px;align-items:flex-start">
+        <div class="logo-box" id="hLogo">Tap to add<br>your logo</div><input type="file" id="hLogoF" accept="image/*" hidden>
+        <div style="flex:1;display:grid;gap:8px;min-width:180px"><input id="hName" placeholder="Brand name"><input id="hTag" placeholder="Tagline or bio line"></div>
+      </div>
+      <div class="hsw" id="hCols"></div>
+      <div class="row" style="margin-top:10px"><input id="hF1" placeholder="Heading font (e.g. Montserrat)" style="flex:1"><input id="hF2" placeholder="Body font (e.g. Poppins)" style="flex:1"></div>
+    </div>
+    <div class="panel"><h3 style="font-size:20px">My <em>links</em></h3>
+      <ul class="list" id="hLinks"></ul>
+      <div class="row" style="margin-top:10px"><input id="hLl" placeholder="Label (e.g. Shop)" style="flex:1"><input id="hLu" placeholder="https://" style="flex:2"><button class="btn" id="hLadd">Add</button></div>
+    </div>
+  </div>
+  <div class="cols">
+    <div class="panel"><h3 style="font-size:20px">Hook <em>bank</em></h3><p class="small">Save every hook that works so you never start from a blank page.</p>
+      <div class="row" style="margin-top:10px"><input id="hHk" placeholder="Type a hook you liked" style="flex:1"><button class="btn" id="hHadd">Save</button></div>
+      <ul class="list" id="hHooks"></ul>
+    </div>
+    <div class="panel"><h3 style="font-size:20px">Later <em>list</em></h3><p class="small">Ideas for down the line, with a date, a checkbox and Keep or Skip.</p>
+      <div class="row" style="margin-top:10px"><input id="hLt" placeholder="Idea" style="flex:2"><input id="hLd" type="date" style="flex:1"><button class="btn" id="hLtadd">Add</button></div>
+      <div class="pills" id="hLf" style="margin-top:10px"></div>
+      <div class="list" id="hLater"></div>
+    </div>
+  </div>
+</section>
+
+<section id="prod" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></div><div><p class="kick">Pro</p><h2>Production <em>board</em></h2><p class="small">Every piece of content from script to posted. Tap a card to read the script, approve it, or move it forward.</p></div></div>
+  <div class="panel">
+    <div class="row"><input id="pT" placeholder="New content (e.g. Reel: my morning routine)" style="flex:2"><select id="pK" style="flex:1"><option>Reel</option><option>Carousel</option><option>Post</option><option>Long video</option><option>Story</option></select><button class="btn" id="pAdd">Add</button></div>
+    <p class="small" id="pSum"></p>
+    <div class="board" id="pBoard"></div>
+  </div>
+</section>
+
+<section id="followers" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div><p class="kick">Pro</p><h2>Follower <em>growth</em></h2><p class="small">Set a goal, log your numbers once a week, and watch every platform grow.</p></div></div>
+  <div class="cols">
+    <div class="panel"><h3 style="font-size:20px">My <em>goal</em></h3>
+      <div class="row" style="margin-top:10px"><input id="fG" type="number" inputmode="numeric" placeholder="Total followers goal" style="flex:1"><input id="fGd" type="date" style="flex:1"></div>
+      <div class="stats" id="fStats"></div><div class="bar" style="margin-top:12px"><i id="fBar"></i></div><p class="small" id="fPace"></p>
+    </div>
+    <div class="panel"><h3 style="font-size:20px">Log <em>today</em></h3><div id="fIn" style="display:grid;gap:8px;margin-top:10px"></div><button class="btn" id="fLog" style="margin-top:10px">Save today's numbers</button></div>
+  </div>
+  <div class="panel"><h3 style="font-size:20px">History</h3><div style="overflow-x:auto"><table class="ftab" id="fTab"></table></div></div>
+</section>
+
+<section id="money" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></div><div><p class="kick">Pro</p><h2>Money</h2><p class="small">Income from every stream, what you spend, and your subscriptions, month by month.</p></div></div>
+  <div class="panel">
+    <div class="pills" id="mTabs"></div>
+    <div class="row" style="margin-top:12px"><input id="mD" type="date" style="flex:1"><input id="mW" placeholder="What (e.g. Digital product sale)" style="flex:2"><input id="mA" type="number" inputmode="decimal" placeholder="$" style="flex:1"><button class="btn" id="mAdd">Add</button></div>
+    <div class="stats" id="mStats"></div>
+    <ul class="list" id="mList"></ul>
+  </div>
+</section>
+
+<section id="review" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 14l2 2 5-5"/></svg></div><div><p class="kick">Pro</p><h2>Monthly <em>review</em></h2><p class="small">Pick a month and see it all at once: posts, followers, money and what moved.</p></div></div>
+  <div class="panel"><div class="row"><select id="rM" style="max-width:240px"></select><button class="ghost" id="rCopy">Copy this month for Claude</button></div><div class="stats" id="rStats"></div><p class="small" id="rNote"></p></div>
+</section>
+
+
 
 <style>
 footer{text-align:center;margin-top:30px;font-size:13px;color:var(--mute)}
@@ -600,7 +696,7 @@ dialog::backdrop{background:rgba(5,10,25,.6);backdrop-filter:blur(3px)}
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="jfile" accept="application/json,.json" hidden>
 
-<script>window.SEED=null;</script>
+<script>window.SEED=null;window.PLAN="basic";window.UPG_URL="https://payhip.com/b/7mQzs";</script>
 <script>
 {
 const SEED=window.SEED;
@@ -1082,6 +1178,115 @@ applyBrand();drawAll();route();
 loadImgs().then(drawAll);
 if(!S.setup)setTimeout(()=>setup(0),500);else if(!S.toured)setTimeout(()=>{if(!S.toured)tour()},500);
 document.addEventListener('click',e=>{const h=e.target.closest('a[href="#howto"]');if(!h)return;e.preventDefault();e.stopPropagation();const w=dlg.open;if(w)shut();setTimeout(tour,w?300:0)},true);
+
+(()=>{
+const PLAN=window.PLAN||'pro', UPG=window.UPG_URL||'#';
+const PK='csp-pro-v1';
+let P;try{P=JSON.parse(localStorage.getItem(PK))}catch(e){}
+const demo=PLAN==='basic';
+if(!P||demo)P={kit:{name:demo?'Your Brand':'',tag:demo?'Elevate your brand with AI':'',cols:['#14213D','#D9A38E','#F6EFE8','#FFFFFF'],f1:demo?'Montserrat':'',f2:demo?'Poppins':'',logo:''},links:demo?[{l:'Shop',u:'https://example.com'}]:[],hooks:demo?['Nobody tells you this about starting a brand','I planned a whole month of posts in one sitting']:[],later:demo?[{t:'Launch a mini course',d:'2027-03-01',s:''},{t:'Film a studio tour',d:'2027-02-10',s:'done'}]:[],
+  cards:demo?[{id:1,t:'Reel: my morning routine',k:'Reel',st:0,sc:'Hook: ...',ap:''},{id:2,t:'Carousel: 5 brand tips',k:'Carousel',st:3,sc:'',ap:'ok'},{id:3,t:'Post: launch day',k:'Post',st:6,sc:'',ap:'ok'}]:[],
+  plats:['Instagram','TikTok','YouTube','Facebook'],goal:demo?1000:0,gdate:demo?'2027-06-30':'',flog:demo?[{d:'2027-01-01',c:{Instagram:240,TikTok:120,YouTube:60,Facebook:80}},{d:'2027-01-15',c:{Instagram:310,TikTok:180,YouTube:72,Facebook:90}}]:[],
+  money:demo?[{t:'in',d:'2027-01-05',w:'Digital product sale',a:19},{t:'out',d:'2027-01-02',w:'Editing app',a:12},{t:'sub',d:'2027-01-01',w:'AI image tool',a:15}]:[],mt:'in',lf:'All'};
+const sv=()=>{if(demo)return;try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){toast('Storage is full in this browser')}};
+const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cp=t=>{navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Copied'),()=>toast('Copy failed'))};
+const fmd=d=>d?new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No date';
+const $$=id=>document.getElementById(id);
+
+/* nav + routing */
+const ICON={hub:'<path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/>',prod:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',followers:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12"/>',review:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/>'};
+const NEW=[['hub','Brand Hub','Logo, colors, links, hooks'],['prod','Production board','Script to posted'],['followers','Followers','Goal and growth'],['money','Money','Income and spending'],['review','Monthly review','Your month at a glance']];
+const nav=document.querySelector('nav'),more=$$('more');
+const ng=document.createElement('p');ng.className='ng';ng.textContent='Pro studio';nav.insertBefore(ng,more);
+NEW.forEach(([id,t,s])=>{const a=document.createElement('a');a.href='#'+id;a.className='sec';a.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg><span>${t}${demo?'<b class="pro-tag">PRO</b>':''}<small>${s}</small></span>`;nav.insertBefore(a,more);views.push(id)});
+
+/* basic: lock pro sections */
+const LOCKED=demo?['story','broll','brain','results','hub','prod','followers','money','review']:[];
+if(demo){
+  ['story','broll','brain','results'].forEach(id=>{const a=document.querySelector(`nav a[href="#${id}"] span`);if(a&&a.firstChild)a.firstChild.after(Object.assign(document.createElement('b'),{className:'pro-tag',textContent:'PRO'}))});
+  LOCKED.forEach(id=>{const s=$$(id);if(!s)return;s.classList.add('locked');const c=document.createElement('div');c.className='panel lockcard';c.innerHTML=`<div class="upg"><div style="flex:1;min-width:220px"><p class="kick">Pro feature</p><h3 style="font-size:20px">Unlock the <em>full studio</em></h3><ul><li>Brand Hub, Production board, Followers, Money and Monthly review</li><li>B-roll library, One story six posts, Brand Brain and What worked</li><li>All 17 color themes</li><li>One-time $14.99, your planner keeps everything you've added</li></ul></div><a class="btn" href="${UPG}" target="_blank" rel="noopener">Upgrade to Pro</a></div>`;s.prepend(c)});
+  document.addEventListener('click',e=>{const b=e.target.closest('#obg [data-th]');if(!b)return;const i=[...b.parentNode.children].indexOf(b);if(i>2){e.stopPropagation();e.preventDefault();toast('That theme is in Pro');}},true);
+  const st=document.createElement('style');st.textContent='#obg [data-th]:nth-child(n+4){opacity:.45;position:relative}#obg [data-th]:nth-child(n+4)::after{content:"PRO";position:absolute;top:6px;right:6px;font:700 9px Montserrat;background:#D9A38E;color:#14213D;border-radius:999px;padding:2px 6px}';document.head.appendChild(st);
+}
+
+/* BRAND HUB */
+const hub=()=>{const k=P.kit;$$('hName').value=k.name;$$('hTag').value=k.tag;$$('hF1').value=k.f1;$$('hF2').value=k.f2;
+  $$('hLogo').style.backgroundImage=k.logo?`url(${k.logo})`:'';$$('hLogo').innerHTML=k.logo?'':'Tap to add<br>your logo';
+  $$('hCols').innerHTML=k.cols.map((c,i)=>`<label>Color ${i+1}<input type="color" data-ci="${i}" value="${c}"><span style="display:flex;justify-content:space-between">${c.toUpperCase()}<button data-cc="${c}" style="font-size:12px;text-decoration:underline">Copy</button></span></label>`).join('');
+  $$('hLinks').innerHTML=P.links.map((l,i)=>`<li class="tr" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${E(l.l)}</b><span class="dc" style="word-break:break-all">${E(l.u)}</span></div><div class="acts"><a class="ghost" style="font-size:12px;padding:6px 10px;min-height:32px" href="${E(l.u)}" target="_blank" rel="noopener">Open</a><button data-lc="${i}">Copy</button><button data-ld="${i}">×</button></div></li>`).join('')||'<p class="small">Add your shop, bio link, community and socials.</p>';
+  $$('hHooks').innerHTML=P.hooks.map((h,i)=>`<li class="tr" style="grid-template-columns:minmax(0,1fr) auto"><span>${E(h)}</span><div class="acts"><button data-hc="${i}">Copy</button><button data-hd="${i}">×</button></div></li>`).join('')||'<p class="small">No hooks saved yet.</p>';
+  const F=['All','To do','Done','Kept','Skipped'];$$('hLf').innerHTML=F.map(f=>`<button class="${P.lf===f?'on':''}" data-lf="${f}">${f}</button>`).join('');
+  const m={'All':x=>x.s!=='skip','To do':x=>!x.s,'Done':x=>x.s==='done','Kept':x=>x.s==='keep','Skipped':x=>x.s==='skip'}[P.lf]||(()=>true);
+  const L=P.later.map((x,i)=>[x,i]).filter(([x])=>m(x)).sort((a,b)=>(a[0].d||'9').localeCompare(b[0].d||'9'));
+  $$('hLater').innerHTML=L.map(([x,i])=>`<div class="tr ${x.s==='done'?'done':''} ${x.s==='skip'?'skip':''}"><input type="checkbox" data-lx="${i}" ${x.s==='done'?'checked':''} aria-label="Done"><div class="tt">${E(x.t)}<span class="dc">${fmd(x.d)}</span></div><div class="acts"><button data-lk="${i}" class="${x.s==='keep'?'on':''}">Keep</button><button data-ls="${i}" class="${x.s==='skip'?'on':''}">Skip</button><button data-lr="${i}">×</button></div></div>`).join('')||'<p class="small">Nothing here yet.</p>';
+};
+const hs=$$('hub');
+hs.addEventListener('input',e=>{const t=e.target,k=P.kit;if(t.id==='hName')k.name=t.value;else if(t.id==='hTag')k.tag=t.value;else if(t.id==='hF1')k.f1=t.value;else if(t.id==='hF2')k.f2=t.value;else if(t.dataset.ci){k.cols[+t.dataset.ci]=t.value;sv();return hub()}else return;sv()});
+hs.addEventListener('change',e=>{const t=e.target;if(t.dataset.lx!==undefined){const x=P.later[+t.dataset.lx];x.s=t.checked?'done':'';sv();hub()}});
+hs.addEventListener('click',e=>{const b=e.target.closest('button,#hLogo');if(!b)return;const d=b.dataset;
+  if(b.id==='hLogo')return $$('hLogoF').click();
+  if(d.cc)return cp(d.cc);
+  if(b.id==='hLadd'){const l=$$('hLl').value.trim(),u=$$('hLu').value.trim();if(!u)return toast('Add a link');P.links.push({l:l||u,u});$$('hLl').value=$$('hLu').value=''}
+  else if(d.lc)return cp(P.links[+d.lc].u);else if(d.ld)P.links.splice(+d.ld,1);
+  else if(b.id==='hHadd'){const h=$$('hHk').value.trim();if(!h)return;P.hooks.unshift(h);$$('hHk').value=''}
+  else if(d.hc)return cp(P.hooks[+d.hc]);else if(d.hd)P.hooks.splice(+d.hd,1);
+  else if(b.id==='hLtadd'){const t=$$('hLt').value.trim();if(!t)return;P.later.push({t,d:$$('hLd').value,s:''});$$('hLt').value=''}
+  else if(d.lf)P.lf=d.lf;else if(d.lk){const x=P.later[+d.lk];x.s=x.s==='keep'?'':'keep'}else if(d.ls){const x=P.later[+d.ls];x.s=x.s==='skip'?'':'skip'}else if(d.lr)P.later.splice(+d.lr,1);
+  else return;sv();hub()});
+$$('hLogoF').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),s=Math.min(1,320/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);P.kit.logo=c.toDataURL('image/png');sv();hub()};im.src=r.result};r.readAsDataURL(f)};
+
+/* PRODUCTION */
+const ST=['Script','Voice / film','Visuals','Edit','Ready','Scheduled','Posted'];
+const prod=()=>{const w=P.cards.filter(c=>c.st===0&&c.ap!=='ok').length;$$('pSum').textContent=`${P.cards.length} pieces · ${w} script${w===1?'':'s'} waiting for review · ${P.cards.filter(c=>c.st===6).length} posted`;
+  $$('pBoard').innerHTML=ST.map((s,i)=>`<div class="lane"><h4>${s} · ${P.cards.filter(c=>c.st===i).length}</h4>${P.cards.filter(c=>c.st===i).map(c=>`<button class="card ${c.ap||''}" data-pc="${c.id}">${E(c.t)}<small>${E(c.k)}</small></button>`).join('')}</div>`).join('')};
+$$('pAdd').onclick=()=>{const t=$$('pT').value.trim();if(!t)return toast('Name it first');P.cards.push({id:Date.now(),t,k:$$('pK').value,st:0,sc:'',ap:''});$$('pT').value='';sv();prod()};
+$$('pBoard').onclick=e=>{const b=e.target.closest('[data-pc]');if(!b)return;const c=P.cards.find(x=>x.id==b.dataset.pc);if(!c)return;
+  open(`${head(E(c.t))}<p class="small">${E(c.k)} · stage: ${ST[c.st]}</p><label class="small">Script or notes</label><textarea id="pSc" rows="8">${E(c.sc)}</textarea><label class="small">What to change</label><input id="pNote" value="${E(c.note||'')}" placeholder="Only if it needs changes"><div class="row" style="margin-top:12px"><button class="btn" data-a="ok">Approve script</button><button class="ghost" data-a="fix">Needs changes</button></div><div class="row" style="margin-top:8px"><button class="ghost" data-a="back">◀ Back a stage</button><button class="btn" data-a="next">Next stage ▶</button><button class="ghost" data-a="del">Delete</button></div>`,sh=>{
+    sh.onclick=ev=>{const a=ev.target.closest('[data-a]');if(!a)return;c.sc=sh.querySelector('#pSc').value;c.note=sh.querySelector('#pNote').value;const k=a.dataset.a;
+      if(k==='ok')c.ap='ok';else if(k==='fix')c.ap='fix';else if(k==='next')c.st=Math.min(6,c.st+1);else if(k==='back')c.st=Math.max(0,c.st-1);else if(k==='del')P.cards=P.cards.filter(x=>x!==c);
+      sv();prod();dlg.close()}},()=>{c.sc=$$('pSc')?$$('pSc').value:c.sc;sv()})};
+
+/* FOLLOWERS */
+const tot=c=>P.plats.reduce((s,p)=>s+(+c[p]||0),0);
+const fol=()=>{$$('fG').value=P.goal||'';$$('fGd').value=P.gdate||'';const last=P.flog[P.flog.length-1],first=P.flog[0];const now=last?tot(last.c):0;
+  $$('fStats').innerHTML=`<div class="stat"><b>${now}</b><span>followers now</span></div><div class="stat"><b>${P.goal||'—'}</b><span>goal${P.gdate?' by '+fmd(P.gdate):''}</span></div><div class="stat"><b>${first&&last?'+'+(now-tot(first.c)):'—'}</b><span>since you started</span></div>`;
+  $$('fBar').style.width=P.goal?Math.min(100,now/P.goal*100)+'%':'0';
+  const days=P.gdate?Math.ceil((new Date(P.gdate)-new Date())/864e5):0;$$('fPace').textContent=P.goal&&days>0?`About ${Math.max(0,Math.ceil((P.goal-now)/days))} new followers a day reaches your goal.`:'';
+  $$('fIn').innerHTML=P.plats.map(p=>`<label class="row" style="flex-wrap:nowrap"><span style="width:100px;font-weight:600">${p}</span><input type="number" inputmode="numeric" data-fp="${p}" value="${last?last.c[p]||'':''}"></label>`).join('');
+  $$('fTab').innerHTML=P.flog.length?`<tr><th>Date</th>${P.plats.map(p=>`<th>${p}</th>`).join('')}<th>Total</th></tr>`+P.flog.slice().reverse().map(r=>`<tr><td>${fmd(r.d)}</td>${P.plats.map(p=>`<td>${r.c[p]??''}</td>`).join('')}<td><b>${tot(r.c)}</b></td></tr>`).join(''):'<tr><td class="small">Log your first numbers to start your history.</td></tr>'};
+$$('fG').onchange=e=>{P.goal=+e.target.value||0;sv();fol()};$$('fGd').onchange=e=>{P.gdate=e.target.value;sv();fol()};
+$$('fLog').onclick=()=>{const c={};document.querySelectorAll('[data-fp]').forEach(i=>{if(i.value!=='')c[i.dataset.fp]=+i.value});if(!Object.keys(c).length)return toast('Add at least one number');P.flog=P.flog.filter(r=>r.d!==TODAY);P.flog.push({d:TODAY,c});P.flog.sort((a,b)=>a.d.localeCompare(b.d));sv();fol();toast('Saved')};
+
+/* MONEY */
+const MT={in:'Income',out:'Spending',sub:'Subscriptions'};
+const money=()=>{$$('mTabs').innerHTML=Object.entries(MT).map(([k,n])=>`<button class="${P.mt===k?'on':''}" data-mt="${k}">${n}</button>`).join('');if(!$$('mD').value)$$('mD').value=TODAY;
+  const mon=TODAY.slice(0,7),sum=(t,m)=>P.money.filter(x=>x.t===t&&(!m||x.d.startsWith(m))).reduce((s,x)=>s+x.a,0);
+  const inc=sum('in',mon),out=sum('out',mon)+sum('sub');
+  $$('mStats').innerHTML=`<div class="stat"><b>$${inc.toFixed(2)}</b><span>income this month</span></div><div class="stat"><b>$${out.toFixed(2)}</b><span>spent this month (incl. subscriptions)</span></div><div class="stat"><b>$${(inc-out).toFixed(2)}</b><span>kept this month</span></div><div class="stat"><b>$${sum('in').toFixed(2)}</b><span>income all time</span></div>`;
+  const L=P.money.map((x,i)=>[x,i]).filter(([x])=>x.t===P.mt).sort((a,b)=>b[0].d.localeCompare(a[0].d));
+  $$('mList').innerHTML=L.map(([x,i])=>`<li class="tr" style="grid-template-columns:minmax(0,1fr) auto auto"><div>${E(x.w)}<span class="dc">${fmd(x.d)}${x.t==='sub'?' · monthly':''}</span></div><b>$${x.a.toFixed(2)}</b><div class="acts"><button data-md="${i}">×</button></div></li>`).join('')||`<p class="small">No ${MT[P.mt].toLowerCase()} yet.</p>`};
+$$('money').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.mt)P.mt=b.dataset.mt;else if(b.id==='mAdd'){const a=parseFloat($$('mA').value),w=$$('mW').value.trim();if(!a||!w)return toast('Add what and how much');P.money.push({t:P.mt,d:$$('mD').value||TODAY,w,a});$$('mW').value=$$('mA').value=''}else if(b.dataset.md)P.money.splice(+b.dataset.md,1);else return;sv();money()});
+
+/* MONTHLY REVIEW */
+const months=()=>{const s=new Set([TODAY.slice(0,7)]);(S.posts||[]).forEach(p=>s.add(p.date.slice(0,7)));P.money.forEach(x=>s.add(x.d.slice(0,7)));P.flog.forEach(r=>s.add(r.d.slice(0,7)));return [...s].sort().reverse()};
+const rev=()=>{const sel=$$('rM'),cur=sel.value||TODAY.slice(0,7);sel.innerHTML=months().map(m=>`<option value="${m}" ${m===cur?'selected':''}>${new Date(m+'-15').toLocaleDateString(undefined,{month:'long',year:'numeric'})}</option>`).join('');
+  const m=sel.value,ps=(S.posts||[]).filter(p=>p.date.startsWith(m)),posted=ps.filter(p=>p.s==='Posted').length;
+  const fl=P.flog.filter(r=>r.d.startsWith(m)),gr=fl.length>1?tot(fl[fl.length-1].c)-tot(fl[0].c):null;
+  const inc=P.money.filter(x=>x.t==='in'&&x.d.startsWith(m)).reduce((s,x)=>s+x.a,0),out=P.money.filter(x=>x.t==='out'&&x.d.startsWith(m)).reduce((s,x)=>s+x.a,0)+P.money.filter(x=>x.t==='sub').reduce((s,x)=>s+x.a,0);
+  const R={planned:ps.length,posted,growth:gr,inc,out};rev.R=R;
+  $$('rStats').innerHTML=`<div class="stat"><b>${ps.length}</b><span>posts planned</span></div><div class="stat"><b>${posted}</b><span>marked posted</span></div><div class="stat"><b>${gr===null?'—':(gr>=0?'+':'')+gr}</b><span>follower growth</span></div><div class="stat"><b>$${inc.toFixed(0)}</b><span>income</span></div><div class="stat"><b>$${out.toFixed(0)}</b><span>spent</span></div><div class="stat"><b>${P.cards.filter(c=>c.st===6).length}</b><span>pieces finished (board)</span></div>`;
+  $$('rNote').textContent=ps.length&&posted<ps.length?`${ps.length-posted} planned posts aren't marked posted yet. Mark them in Post kits so this stays accurate.`:''};
+$$('rM').onchange=rev;
+$$('rCopy').onclick=()=>{const R=rev.R||{};cp(`My month (${$$('rM').value}): ${R.planned} posts planned, ${R.posted} posted, follower growth ${R.growth??'not logged'}, income $${(R.inc||0).toFixed(2)}, spent $${(R.out||0).toFixed(2)}. Help me see what worked and what to change next month.`)};
+
+const all=()=>{hub();prod();fol();money();rev()};all();
+addEventListener('hashchange',()=>{if(location.hash==='#review')rev()});
+route();
+})();
+
+<!-- /PRO MODULE -->
+
 }
 </script>
 </body>
