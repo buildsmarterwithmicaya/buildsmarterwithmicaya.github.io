@@ -666,6 +666,18 @@ header h1 em{font-size:1.12em}
 </section>
 
 
+<section id="claude" class="view">
+  <div class="panel intro"><div class="num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></div><div><p class="kick">Pro</p><h2>Plan with <em>Claude</em></h2><p class="small">Let Claude do the heavy lifting: set up your Brand Hub, fill your month, load your production board or move everything over from your old notes. Copy a prompt, paste Claude's answer back here, done.</p></div></div>
+  <div class="panel"><h3 style="font-size:20px">How it <em>works</em></h3>
+    <ol class="small" style="padding-left:20px;line-height:1.7"><li>Tap <b>Copy the Claude guide link</b> and paste it into a new chat with Claude. It teaches Claude how your planner works.</li><li>Copy one of the prompts below, paste it under the link, and answer Claude's questions.</li><li>When Claude gives you a code block, copy it and paste it in <b>Paste Claude's update</b> at the bottom of this page.</li></ol>
+    <div class="row" style="margin-top:10px"><button class="btn" id="cGuide">Copy the Claude guide link</button><button class="ghost" id="cAll">Copy my whole studio for Claude</button></div>
+    <p class="small">Your planner saves privately in your own browser, so Claude can't open it by itself. "Copy my whole studio" gives Claude everything you've planned so it can pick up right where you are.</p>
+  </div>
+  <div class="panel"><h3 style="font-size:20px">Prompts to <em>copy</em></h3><ul class="list" id="cPrompts"></ul></div>
+  <div class="panel"><h3 style="font-size:20px">Paste Claude's <em>update</em></h3><textarea id="cIn" rows="6" placeholder="Paste Claude's code block here"></textarea><div class="row" style="margin-top:10px"><button class="btn" id="cApply">Add to my planner</button></div><p class="small" id="cMsg"></p></div>
+</section>
+
+
 
 <style>
 footer{text-align:center;margin-top:30px;font-size:13px;color:var(--mute)}
@@ -1195,17 +1207,17 @@ const fmd=d=>d?new Date(d+'T12:00').toLocaleDateString(undefined,{month:'short',
 const $$=id=>document.getElementById(id);
 
 /* nav + routing */
-const ICON={hub:'<path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/>',prod:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',followers:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12"/>',review:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/>'};
-const NEW=[['hub','Brand Hub','Logo, colors, links, hooks'],['prod','Production board','Script to posted'],['followers','Followers','Goal and growth'],['money','Money','Income and spending'],['review','Monthly review','Your month at a glance']];
+const ICON={hub:'<path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/>',prod:'<rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/>',followers:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',money:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12"/>',review:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/>',claude:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/>'};
+const NEW=[['hub','Brand Hub','Logo, colors, links, hooks'],['prod','Production board','Script to posted'],['followers','Followers','Goal and growth'],['money','Money','Income and spending'],['review','Monthly review','Your month at a glance'],['claude','Plan with Claude','Prompts to sync with Claude']];
 const nav=document.querySelector('nav'),more=$$('more');
 const ng=document.createElement('p');ng.className='ng';ng.textContent='Pro studio';nav.insertBefore(ng,more);
 NEW.forEach(([id,t,s])=>{const a=document.createElement('a');a.href='#'+id;a.className='sec';a.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICON[id]}</svg><span>${t}${demo?'<b class="pro-tag">PRO</b>':''}<small>${s}</small></span>`;nav.insertBefore(a,more);views.push(id)});
 
 /* basic: lock pro sections */
-const LOCKED=demo?['story','broll','brain','results','hub','prod','followers','money','review']:[];
+const LOCKED=demo?['story','broll','brain','results','hub','prod','followers','money','review','claude']:[];
 if(demo){
   ['story','broll','brain','results'].forEach(id=>{const a=document.querySelector(`nav a[href="#${id}"] span`);if(a&&a.firstChild)a.firstChild.after(Object.assign(document.createElement('b'),{className:'pro-tag',textContent:'PRO'}))});
-  LOCKED.forEach(id=>{const s=$$(id);if(!s)return;s.classList.add('locked');const c=document.createElement('div');c.className='panel lockcard';c.innerHTML=`<div class="upg"><div style="flex:1;min-width:220px"><p class="kick">Pro feature</p><h3 style="font-size:20px">Unlock the <em>full studio</em></h3><ul><li>Brand Hub, Production board, Followers, Money and Monthly review</li><li>B-roll library, One story six posts, Brand Brain and What worked</li><li>All 17 color themes</li><li>One-time $14.99, your planner keeps everything you've added</li></ul></div><a class="btn" href="${UPG}" target="_blank" rel="noopener">Upgrade to Pro</a></div>`;s.prepend(c)});
+  LOCKED.forEach(id=>{const s=$$(id);if(!s)return;s.classList.add('locked');const c=document.createElement('div');c.className='panel lockcard';c.innerHTML=`<div class="upg"><div style="flex:1;min-width:220px"><p class="kick">Pro feature</p><h3 style="font-size:20px">Unlock the <em>full studio</em></h3><ul><li>Brand Hub, Production board, Followers, Money and Monthly review</li><li>Plan with Claude: ready-made prompts that sync your whole studio with Claude</li><li>B-roll library, One story six posts, Brand Brain and What worked</li><li>All 17 color themes</li><li>One-time $14.99, your planner keeps everything you've added</li></ul></div><a class="btn" href="${UPG}" target="_blank" rel="noopener">Upgrade to Pro</a></div>`;s.prepend(c)});
   document.addEventListener('click',e=>{const b=e.target.closest('#obg [data-th]');if(!b)return;const i=[...b.parentNode.children].indexOf(b);if(i>2){e.stopPropagation();e.preventDefault();toast('That theme is in Pro');}},true);
   const st=document.createElement('style');st.textContent='#obg [data-th]:nth-child(n+4){opacity:.45;position:relative}#obg [data-th]:nth-child(n+4)::after{content:"PRO";position:absolute;top:6px;right:6px;font:700 9px Montserrat;background:#D9A38E;color:#14213D;border-radius:999px;padding:2px 6px}';document.head.appendChild(st);
 }
@@ -1279,6 +1291,34 @@ const rev=()=>{const sel=$$('rM'),cur=sel.value||TODAY.slice(0,7);sel.innerHTML=
   $$('rNote').textContent=ps.length&&posted<ps.length?`${ps.length-posted} planned posts aren't marked posted yet. Mark them in Post kits so this stays accurate.`:''};
 $$('rM').onchange=rev;
 $$('rCopy').onclick=()=>{const R=rev.R||{};cp(`My month (${$$('rM').value}): ${R.planned} posts planned, ${R.posted} posted, follower growth ${R.growth??'not logged'}, income $${(R.inc||0).toFixed(2)}, spent $${(R.out||0).toFixed(2)}. Help me see what worked and what to change next month.`)};
+
+
+/* PLAN WITH CLAUDE */
+const GUIDE=location.origin+location.pathname.replace(/[^/]*$/,'')+'for-claude.html';
+const PR=[
+ ['Set up my Brand Hub','Using my planner guide, interview me about my brand (name, tagline, colors, fonts, my links) one question at a time. Then give me a Brand Hub update block I can paste into my planner.'],
+ ['Fill my month','Using my planner guide, help me plan next month at [number] posts a day for [platforms]. Ask me about my content pillars, audience and offers first. Then give me the posts as a code block I can paste into my planner.'],
+ ['Load my production board','Here is my whole studio (pasted below). Turn every post that is not posted yet into production cards with a short script or notes for each, and give me the update block.'],
+ ['Write 30 hooks for my hook bank','Using my planner guide, ask me about my niche and audience, then write 30 scroll-stopping hooks in my voice and give them to me as a hook bank update block.'],
+ ['Move my stuff over','I keep my content plans in [Notion / Google Sheets / my notes app]. Here is what I have (pasted below, or read it from my connected app). Using my planner guide, move it all into my planner format: posts, ideas for my later list, hooks and links. Give me one code block.'],
+ ['Review my month','Here is my whole studio (pasted below). Look at what I posted, my follower growth and my money this month. Tell me what worked, what to change, and give me next month\'s top 3 priorities as later-list items in an update block.'],
+];
+$$('cPrompts').innerHTML=PR.map((p,i)=>`<li class="tr" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${E(p[0])}</b><span class="small" style="display:block">${E(p[1])}</span></div><div class="acts"><button data-cp="${i}">Copy</button></div></li>`).join('');
+$$('claude').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.cp)return cp('My planner guide: '+GUIDE+'\n\n'+PR[+b.dataset.cp][1]);
+ if(b.id==='cGuide')return cp(GUIDE);
+ if(b.id==='cAll'){const posts=(S.posts||[]).map(p=>({id:p.id,date:p.date,time:p.time,format:p.y,pillar:p.pillar,title:p.t,status:p.s,hook:p.hook,caption:p.cap,cta:p.cta,hashtags:p.tags,notes:p.notes,platforms:p.plat}));const st=JSON.parse(JSON.stringify(P));delete st.kit.logo;delete st.mt;delete st.lf;return cp('My planner guide: '+GUIDE+'\n\nMy whole studio:\n'+JSON.stringify({posts,studio:st}))}
+ if(b.id==='cApply'){const txt=$$('cIn').value,a=txt.indexOf('{'),z=txt.lastIndexOf('}');let d;try{d=JSON.parse(txt.slice(a,z+1))}catch(x){$$('cMsg').textContent='That doesn\u2019t look like Claude\u2019s code block. Copy only the block.';return}
+  const out=[];if(Array.isArray(d.posts)&&d.posts.length){const r=importPlan(JSON.stringify({posts:d.posts}));out.push(r.err?r.err:`${r.added} posts added, ${r.updated} updated`)}
+  const u=d.studio||{};
+  if(u.kit){['name','tag','f1','f2'].forEach(k=>{if(u.kit[k])P.kit[k]=String(u.kit[k])});if(Array.isArray(u.kit.cols))u.kit.cols.slice(0,4).forEach((c,i)=>{if(/^#[0-9a-f]{6}$/i.test(c))P.kit.cols[i]=c});out.push('Brand kit updated')}
+  if(Array.isArray(u.links)){u.links.forEach(l=>l&&l.u&&P.links.push({l:String(l.l||l.u),u:String(l.u)}));out.push(u.links.length+' links')}
+  if(Array.isArray(u.hooks)){u.hooks.forEach(h=>h&&!P.hooks.includes(h)&&P.hooks.push(String(h)));out.push(u.hooks.length+' hooks')}
+  if(Array.isArray(u.later)){u.later.forEach(x=>x&&x.t&&P.later.push({t:String(x.t),d:/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')?x.d:'',s:''}));out.push(u.later.length+' later-list ideas')}
+  if(Array.isArray(u.cards)){u.cards.forEach((c,i)=>{if(!c||!c.t)return;const ex=c.id&&P.cards.find(x=>x.id==c.id);const n={t:String(c.t),k:String(c.k||'Reel'),st:Math.max(0,Math.min(6,+c.st||0)),sc:String(c.sc||''),ap:''};if(ex)Object.assign(ex,n);else P.cards.push({id:Date.now()+i,...n})});out.push(u.cards.length+' production cards')}
+  if(Array.isArray(u.money)){u.money.forEach(x=>x&&x.w&&+x.a&&P.money.push({t:['in','out','sub'].includes(x.t)?x.t:'in',d:/^\d{4}-\d{2}-\d{2}$/.test(x.d||'')?x.d:TODAY,w:String(x.w),a:+x.a}));out.push(u.money.length+' money entries')}
+  if(u.goal)P.goal=+u.goal||P.goal;if(u.gdate)P.gdate=u.gdate;
+  sv();all();$$('cMsg').textContent=out.length?'Done: '+out.join(', ')+'.':'Nothing to add was found.';if(out.length)$$('cIn').value=''}});
 
 const all=()=>{hub();prod();fol();money();rev()};all();
 addEventListener('hashchange',()=>{if(location.hash==='#review')rev()});

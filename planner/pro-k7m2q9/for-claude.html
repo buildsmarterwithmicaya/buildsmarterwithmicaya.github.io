@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content Studio Planner Pro: guide for Claude</title>
+<meta name="claude:search" content="A plain guide that explains to Claude or another AI assistant how to plan posts for someone using the Content Studio Planner Pro, including the questions to ask and the exact paste-in format the planner imports.">
+<style>
+:root{color-scheme:light dark}
+body{margin:0;background:light-dark(#F6EFE8,#0E1A33);color:light-dark(#14213D,#F4EBE3);font:17px/1.6 Georgia,serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+h1{font:800 32px/1.15 system-ui,sans-serif;margin:0 0 8px}
+h2{font:700 20px system-ui,sans-serif;margin:32px 0 8px}
+pre{white-space:pre-wrap;background:light-dark(#fff,#14254A);border:1px solid #D9A38E;border-radius:12px;padding:14px;font:14px/1.5 ui-monospace,Menlo,monospace}
+code{font-family:ui-monospace,Menlo,monospace}
+.note{border-left:3px solid #D9A38E;padding-left:14px}
+a{color:#B07A63}
+</style>
+</head>
+<body>
+<main>
+<h1>Content Studio Planner Pro: guide for Claude</h1>
+<p>This page is for the person who uses the free <a href="./">Content Studio Planner</a>, and for Claude (or any AI assistant) helping them. The person pastes this link into a chat with a request such as “Fill my January with 3 posts a day.” The planner keeps their posts privately in their own browser, so the assistant can’t edit it directly. The assistant writes the plan, and the person pastes it into the planner.</p>
+
+<h2>For the person</h2>
+<ol>
+<li>Paste this link into Claude and say what you want, for example: <em>“Here’s my content planner guide. Please help me fill January with 3 posts a day.”</em></li>
+<li>Answer Claude’s questions and shape the posts together.</li>
+<li>When the plan is ready, copy Claude’s code block.</li>
+<li>In your planner, open <b>Calendar → Fill with Claude</b>, paste it into step 3 and tap <b>Add to my planner</b>.</li>
+</ol>
+<p class="note">Want Claude to edit posts you already planned? In the same window, tap <b>Copy my current plan for Claude</b>, paste it into the chat, and ask for changes. The plan Claude gives back keeps each post’s id, so the right posts update.</p>
+
+<h2>For Claude: how to help</h2>
+<ol>
+<li>Before writing, ask about anything you don’t already know: their name and brand, their 3 to 6 content pillars, their audience, what they offer, how they like to sound, which platforms they post on, the date range and how many posts a day.</li>
+<li>Write the posts with them. Give each post a scroll-stopping first line (the hook), a caption, a call to action, hashtags and short production notes (slide ideas, what to film). Mix formats so the feed stays varied.</li>
+<li>When they say the plan is ready, give the whole plan as one code block in the format below and nothing else inside the block. For long ranges, give it in weekly blocks if one block would be too long.</li>
+</ol>
+
+<h2>The format the planner imports</h2>
+<pre>{"posts":[
+ {"date":"2027-01-08","time":"10:30","format":"Reel","pillar":"Behind the build",
+  "title":"Short name for the post","status":"Idea",
+  "hook":"The first line people see","caption":"The full caption",
+  "cta":"Comment PROMPT and I'll send it to you","hashtags":"#contentcreator #aitools",
+  "notes":"Slide ideas or what to film","platforms":["Instagram","TikTok"]}
+]}</pre>
+<ul>
+<li><code>date</code>: YYYY-MM-DD</li>
+<li><code>time</code>: 24-hour HH:MM (15:00 is 3 PM)</li>
+<li><code>format</code>: Reel, Carousel, Quote, Photo or Story</li>
+<li><code>status</code>: Idea, Scripted, Created, Edited, Scheduled or Posted</li>
+<li><code>platforms</code>: any of Instagram, TikTok, YouTube, Facebook</li>
+<li><code>id</code>: only include it when you’re returning a post they gave you, so the planner updates that post instead of adding a new one</li>
+</ul>
+<p>Cover photos can’t travel in this block. The person adds them in each post card.</p>
+<h2>Pro: the studio update block</h2>
+<p>The Pro planner also has a Brand Hub, a Production board, Followers and Money. To update those, give one code block with a <code>studio</code> object. You can send <code>posts</code> and <code>studio</code> together in the same block. Include only the parts you are adding or changing.</p>
+<pre>{"posts":[ ...same post format as above... ],
+ "studio":{
+  "kit":{"name":"Brand name","tag":"Tagline","cols":["#14213D","#D9A38E","#F6EFE8","#FFFFFF"],"f1":"Heading font","f2":"Body font"},
+  "links":[{"l":"Shop","u":"https://..."}],
+  "hooks":["A scroll-stopping hook","Another hook"],
+  "later":[{"t":"Idea for later","d":"2027-03-01"}],
+  "cards":[{"t":"Reel: morning routine","k":"Reel","st":0,"sc":"Short script or notes"}],
+  "money":[{"t":"in","d":"2027-01-05","w":"Digital product sale","a":19}],
+  "goal":1000,"gdate":"2027-06-30"}}</pre>
+<p><b>kit.cols</b>: up to 4 hex colors. <b>cards.k</b>: Reel, Carousel, Post, Long video or Story. <b>cards.st</b>: stage number, 0 Script, 1 Voice / film, 2 Visuals, 3 Edit, 4 Ready, 5 Scheduled, 6 Posted. If a card came from the person's studio and has an id, keep the id so it updates. <b>money.t</b>: in (income), out (spending) or sub (monthly subscription). <b>goal</b>: total followers goal, <b>gdate</b> the date to reach it.</p>
+<p>When the person pastes "My whole studio", that is their current plan: posts plus their studio data. Build on it, don't repeat what is already there. If the person has a connected app such as Notion or Google Drive, you can read their old plans there and convert them into these blocks.</p>
+<p>The person pastes the block in the planner under <b>Plan with Claude → Paste Claude's update</b>.</p>
+<p style="margin-top:40px;font-size:14px">Made with love by <a href="https://buildsmarterwithmicaya.github.io">Build Smarter with Micaya</a></p>
+</main>
+</body>
+</html>
