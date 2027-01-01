@@ -127,6 +127,25 @@ footer a{color:var(--rg2)}
 .pl-card.pro .pl-tag{background:var(--rgD);color:#0E1A33}
 .pl-shot{width:100%;display:block;margin-top:10px;border:1px solid rgba(14,26,51,.12)}
 </style>
+<!-- Visitor tracking: where people come from (GoatCounter) + Meta Pixel "AI Content Studio Skool" -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2832059520522448');fbq('track','PageView');
+(function(){
+  var p=new URLSearchParams(location.search),src=p.get('utm_source')||p.get('src');
+  try{if(src)sessionStorage.setItem('bsm_src',src);src=src||sessionStorage.getItem('bsm_src')||'';}catch(e){src=src||'';}
+  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}
+  var from=src||(ref&&ref.indexOf('buildsmarterwithmicaya.github.io')<0?ref:'')||'direct';
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var h=a.href,kind='';
+    if(h.indexOf('skool.com')>-1)kind='join-studio';else if(h.indexOf('payhip.com')>-1)kind='shop';else if(h.indexOf('beehiiv.com')>-1)kind='newsletter';
+    if(!kind)return;
+    try{window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'click-'+kind+' / from-'+from,title:'Clicked '+kind+' (came from '+from+')',event:true});}catch(e){}
+    try{fbq('trackCustom','Click_'+kind.replace('-','_'),{source:from});if(kind==='join-studio')fbq('track','Lead',{source:from});}catch(e){}
+  },true);
+})();
+</script>
+<script data-goatcounter="https://buildsmarterwithmicaya.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
